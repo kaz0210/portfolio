@@ -74,7 +74,14 @@
     fillSite();
     var shown = WORKS.filter(function (w) { return w.public !== false; });
     renderList("work-list", "works-count", shown.filter(function (w) { return w.kind !== "improvement"; }));
-    renderList("imp-list", "imp-count", shown.filter(function (w) { return w.kind === "improvement"; }));
+    var improvements = shown.filter(function (w) { return w.kind === "improvement"; });
+    if (improvements.length) {
+      renderList("imp-list", "imp-count", improvements);
+    } else {
+      // 公開版で「改良」が0件のときは、節ごと隠す
+      document.getElementById("improvements").hidden = true;
+      document.getElementById("nav-improvements").hidden = true;
+    }
 
     var about = document.getElementById("about-text");
     if (isEmpty(SITE.about)) { about.textContent = EMPTY; about.classList.add("empty"); }
@@ -130,11 +137,11 @@
     }
 
     var s = w.summary || {};
-    root.appendChild(section("概要", [
+    root.appendChild(section("困りごとと解決", [
       el("dl", { class: "pairs" }, [
-        el("dt", { text: "課題・作った理由" }), textOrEmpty("dd", s.problem),
-        el("dt", { text: "自分がしたこと" }), textOrEmpty("dd", s.did),
-        el("dt", { text: "結果" }), textOrEmpty("dd", s.result),
+        el("dt", { text: "困っていたこと" }), textOrEmpty("dd", s.problem),
+        el("dt", { text: "仕組みでどう解決したか" }), textOrEmpty("dd", s.did),
+        el("dt", { text: "どうなったか" }), textOrEmpty("dd", s.result),
       ]),
     ]));
 
