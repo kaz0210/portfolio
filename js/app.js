@@ -1,0 +1,178 @@
+/* 作品データ（data/works.js）から一覧と作品ページを組み立てる。
+   文字は必ず textContent で入れ、innerHTML は使わない。 */
+(function () {
+  "use strict";
+
+  var EMPTY = "未記入";
+  var SITE = window.SITE || {};
+  // 非公開の作品（data/works.private.js）は、ファイルがあるときだけ足す
+  var WORKS = (window.WORKS || []).concat(window.PRIVATE_WORKS || []);
+
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        if (k === "text") node.textContent = attrs[k];
+        else if (k === "class") node.className = attrs[k];
+        else node.setAttribute(k, attrs[k]);
+      });
+    }
+    (children || []).forEach(function (c) {
+      if (c) node.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+    });
+    return node;
+  }
+
+  function isEmpty(v) {
+    return v == null || v === "" || (Array.isArray(v) && v.length === 0);
+  }
+
+  function textOrEmpty(tag, value, cls) {
+    return isEmpty(value)
+      ? el(tag, { class: ((cls || "") + " empty").trim(), text: EMPTY })
+      : el(tag, { class: cls || "", text: value });
+  }
+
+  function safeUrl(url) {
+    return /^(https?:|mailto:|\.{0,2}\/|[\w-]+\.html|images\/)/i.test(url) ? url : "#";
+  }
+
+  function fillSite() {
+    document.querySelectorAll("[data-site]").forEach(function (n) {
+      var v = SITE[n.getAttribute("data-site")];
+      if (!isEmpty(v)) n.textContent = v;
+    });
+  }
+
+  /* ---------- 一覧 ---------- */
+
+  function workRow(w) {
+    var meta = el("p", { class: "row-meta" }, [
+      el("span", { text: w.period || "時期 未記入" }),
+      w.status ? el("span", { class: "status", text: w.status }) : null,
+    ]);
+    var tags = el("ul", { class: "tags", "aria-label": "使った技術・分野" },
+      (w.tags || []).map(function (t) { return el("li", { text: t }); }));
+
+    var link = el("a", { class: "row-link", href: "work.html?id=" + encodeURIComponent(w.id) }, [
+      el("h3", { class: "row-title", text: w.title }),
+      textOrEmpty("p", w.oneLiner, "row-desc"),
+    ]);
+    return el("li", { class: "work-row" }, [meta, link, w.tags && w.tags.length ? tags : null]);
+  }
+
+  function renderList(listId, countId, items) {
+    var list = document.getElementById(listId);
+    items.forEach(function (w) { list.appendChild(workRow(w)); });
+    document.getElementById(countId).textContent = items.length ? String(items.length) : "";
+    if (!items.length) {
+      list.appendChild(el("li", { class: "work-row empty", text: "まだありません" }));
+    }
+  }
+
+  function renderIndex() {
+    fillSite();
+    var shown = WORKS.filter(function (w) { return w.public !== false; });
+    renderList("work-list", "works-count", shown.filter(function (w) { return w.kind !== "improvement"; }));
+    renderList("imp-list", "imp-count", shown.filter(function (w) { return w.kind === "improvement"; }));
+
+    var about = document.getElementById("about-text");
+    if (isEmpty(SITE.about)) { about.textContent = EMPTY; about.classList.add("empty"); }
+    else about.textContent = SITE.about;
+
+    var contacts = document.getElementById("contacts");
+    (SITE.contacts || []).forEach(function (c) {
+      contacts.appendChild(el("li", {}, [el("a", { href: safeUrl(c.url), text: c.label })]));
+    });
+  }
+
+  /* ---------- 作品ページ ---------- */
+
+  function section(title, body) {
+    return el("section", { class: "work-section" }, [el("h2", { class: "section-title", text: title })].concat(body));
+  }
+
+  function renderWork() {
+    fillSite();
+    var id = new URLSearchParams(location.search).get("id");
+    var w = WORKS.filter(function (x) { return x.id === id; })[0];
+    var root = document.getElementById("work");
+
+    if (!w) {
+      root.appendChild(el("h1", { text: "作品が見つかりません" }));
+      root.appendChild(el("p", {}, [el("a", { href: "index.html", text: "一覧へ戻る" })]));
+      return;
+    }
+
+    document.title = w.title + " | " + (SITE.name || "ポートフォリオ");
+
+    root.appendChild(el("header", { class: "work-head" }, [
+      el("p", { class: "eyebrow", text: w.kind === "improvement" ? "改良・貢献" : "作品" }),
+      el("h1", { text: w.title }),
+      textOrEmpty("p", w.oneLiner, "lead"),
+      el("dl", { class: "facts" }, [
+        el("dt", { text: "時期" }), textOrEmpty("dd", w.period),
+        el("dt", { text: "状態" }), textOrEmpty("dd", w.status),
+        el("dt", { text: "技術" }), textOrEmpty("dd", (w.tech || []).join("、")),
+      ]),
+    ]));
+
+    if (w.kind === "improvement") {
+      var cr = w.credits || {};
+      root.appendChild(section("元のものと自分の担当", [
+        el("dl", { class: "pairs" }, [
+          el("dt", { text: "元のソフト・作者" }), textOrEmpty("dd", cr.original),
+        ]),
+        el("h3", { text: "自分が変えたところ" }),
+        isEmpty(cr.changes) ? el("p", { class: "empty", text: EMPTY })
+          : el("ul", { class: "bullets" }, cr.changes.map(function (c) { return el("li", { text: c }); })),
+      ]));
+    }
+
+    var s = w.summary || {};
+    root.appendChild(section("概要", [
+      el("dl", { class: "pairs" }, [
+        el("dt", { text: "課題・作った理由" }), textOrEmpty("dd", s.problem),
+        el("dt", { text: "自分がしたこと" }), textOrEmpty("dd", s.did),
+        el("dt", { text: "結果" }), textOrEmpty("dd", s.result),
+      ]),
+    ]));
+
+    if (!isEmpty(w.images)) {
+      root.appendChild(section("画面", w.images.map(function (img, i) {
+        return el("figure", { class: "shot" }, [
+          el("img", { src: safeUrl(img.src), alt: img.alt || "", loading: i === 0 ? "eager" : "lazy" }),
+          img.caption ? el("figcaption", { text: img.caption }) : null,
+        ]);
+      })));
+    }
+
+    root.appendChild(section("記録", [
+      el("p", { class: "note", text: "いつ何をしたか。細部を忘れないための欄です。" }),
+      isEmpty(w.log) ? el("p", { class: "empty", text: EMPTY })
+        : el("ol", { class: "timeline" }, w.log.map(function (e) {
+            return el("li", {}, [el("time", { text: e.date || "" }), el("p", { text: e.text || "" })]);
+          })),
+    ]));
+
+    root.appendChild(section("判断とその理由", [
+      isEmpty(w.decisions) ? el("p", { class: "empty", text: EMPTY })
+        : el("ol", { class: "decisions" }, w.decisions.map(function (d) {
+            return el("li", {}, [
+              el("p", { class: "decision" }, [d.date ? el("time", { text: d.date }) : null, d.decision || ""]),
+              textOrEmpty("p", d.reason ? "理由：" + d.reason : "", "reason"),
+            ]);
+          })),
+    ]));
+
+    if (!isEmpty(w.links)) {
+      root.appendChild(section("リンク", [
+        el("ul", { class: "bullets" }, w.links.map(function (l) {
+          return el("li", {}, [el("a", { href: safeUrl(l.url), text: l.label })]);
+        })),
+      ]));
+    }
+  }
+
+  window.Portfolio = { renderIndex: renderIndex, renderWork: renderWork };
+})();
