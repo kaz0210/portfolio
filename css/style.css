@@ -89,6 +89,16 @@ a {
   color: var(--accent-ink);
 }
 
+/* Gemini 2周目：hidden 属性が display の指定に負けないようにする */
+[hidden] {
+  display: none !important;
+}
+
+/* ページ内リンクで飛んだとき、見出しが固定ヘッダーの裏に隠れないように */
+main > section[id] {
+  scroll-margin-top: 5rem;
+}
+
 /* ---------- Container ---------- */
 
 .wrap {
@@ -1116,6 +1126,17 @@ a.flow-node:focus-visible {
     align-items: center;
     min-height: 44px;
     padding-inline: 0.25rem;
+  }
+
+  /* Gemini 2周目：2段になるヘッダーの外側の余白を詰める（押せる高さ44pxはそのまま） */
+  .site-header .wrap {
+    gap: 0.15rem 1rem;
+    min-height: 0;
+    padding-block: 0.45rem 0.15rem;
+  }
+
+  main > section[id] {
+    scroll-margin-top: 6.5rem;
   }
 
   .hero {
