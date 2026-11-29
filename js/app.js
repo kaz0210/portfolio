@@ -152,6 +152,12 @@
       ]),
     ]));
 
+    if (!isEmpty(w.features)) {
+      root.appendChild(section("できること", [
+        el("ul", { class: "bullets features" }, w.features.map(function (f) { return el("li", { text: f }); })),
+      ]));
+    }
+
     if (!isEmpty(w.images)) {
       root.appendChild(section("画面", w.images.map(function (img, i) {
         return el("figure", { class: "shot" }, [
