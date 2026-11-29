@@ -11,3 +11,6 @@ css/style.claude.css
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Gemini などに見せるための画面の写し（公開しない）
+_review/

@@ -186,6 +186,11 @@
         })),
       ]));
     }
+
+    // 読み終えたあとに一覧へ戻れるように
+    root.appendChild(el("p", { class: "work-back" }, [
+      el("a", { href: "index.html#works", text: "← 作品一覧へ戻る" }),
+    ]));
   }
 
   window.Portfolio = { renderIndex: renderIndex, renderWork: renderWork };

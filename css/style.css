@@ -333,21 +333,28 @@ main > section:last-of-type {
   outline-offset: 6px;
 }
 
+/* Gemini 案：行全体が光るので、行のどこを押しても作品ページへ行けるようにする */
+.row-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
 .row-title {
   margin: 0 0 0.4rem;
   font-size: clamp(1.25rem, 2.5vw, 1.6rem);
   font-weight: 900;
   line-height: 1.25;
   letter-spacing: -0.01em;
-  display: flex; /* inline-flex だと短い題名の横に説明が回り込む */
-  width: fit-content;
-  align-items: baseline;
-  gap: 0.5rem;
+  display: block; /* Gemini 案：flex だと2行に折れた題名で ↗ が右端に離れて浮く */
   transition: color 0.18s ease, transform 0.18s ease;
 }
 
 .row-title::after {
   content: "↗";
+  display: inline-block; /* 文字の直後に付いていき、ホバーで少し動かせるように */
+  margin-left: 0.4rem;
   font-family: var(--font-mono);
   font-size: 0.9em;
   color: var(--accent);
@@ -630,12 +637,47 @@ main > section:last-of-type {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--accent-ink);
-  background-color: var(--accent);
+  color: var(--accent); /* Gemini 案：塗りつぶしをやめ、決めた中身を主役にする */
+  background-color: transparent;
+  border: 1px solid var(--line-strong);
   padding: 0.05rem 0.45rem;
   margin-right: 0.65rem;
   border-radius: var(--radius);
   vertical-align: 0.08em;
+}
+
+/* Gemini 案：作品ページの長い文は1行を約38文字までにする */
+.pairs dd,
+.timeline p,
+.decision,
+.reason {
+  max-width: 38em;
+}
+
+/* 作品ページの最後の「一覧へ戻る」 */
+.work-back {
+  margin: 2.5rem 0 0;
+}
+
+.work-back a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.work-back a:hover,
+.work-back a:focus-visible {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .reason {
@@ -946,7 +988,7 @@ a.flow-node:focus-visible {
   flex-direction: column;
   gap: 0.45rem;
   padding: 1.5rem 1.35rem;
-  border-top: 3px solid var(--line-strong);
+  border-left: 3px solid var(--line-strong); /* Gemini 案：上辺の線は段の区切りに見えるので左辺にそろえる */
   background-color: var(--bg);
 }
 
@@ -982,7 +1024,7 @@ a.flow-node:focus-visible {
 
 .process-steps li:nth-child(1),
 .process-steps li:nth-child(5) {
-  border-top-color: var(--accent);
+  border-left-color: var(--accent);
 }
 
 .process-steps li:nth-child(1) .step-who,
@@ -1068,6 +1110,26 @@ a.flow-node:focus-visible {
 }
 
 @media (max-width: 720px) {
+  /* Gemini 案：メニューは高さ44pxまで押せるようにし、作品までの縦の長さを詰める */
+  .site-header nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 0.25rem;
+  }
+
+  .hero {
+    padding-block: 2rem 1.75rem;
+  }
+
+  main > section {
+    padding-block: 2rem;
+  }
+
+  .flow-node {
+    padding: 0.75rem 0.9rem;
+  }
+
   .work-row {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.6rem;
