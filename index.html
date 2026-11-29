@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>kaz の道具箱</title>
-  <meta name="description" content="勉強と研究の道具を、AI と一緒に作っています。作ったものと、その途中で決めたことの記録。">
+  <meta name="description" content="困りごとを、仕組みで解決する道具を作っています。作ったものと、その途中で決めたことの記録。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f3a5f'/%3E%3Cpath d='M9 23V9h8a5 5 0 0 1 0 10h-8' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,9 +17,9 @@
       <a class="site-name" href="index.html" data-site="name">名前</a>
       <nav aria-label="ページ内">
         <a href="#system">全体像</a>
-        <a href="#process">作り方</a>
         <a href="#works">作品</a>
         <a href="#improvements" id="nav-improvements">改良</a>
+        <a href="#process">作り方</a>
         <a href="#about">自己紹介</a>
       </nav>
     </div>
@@ -29,7 +29,7 @@
     <section class="hero">
       <p class="eyebrow">Portfolio</p>
       <h1 data-site="tagline">作ったものの記録</h1>
-      <p class="hero-lead">自分の困りごとを見つけて、仕組みで解決してきた記録です。1つずつ作ったアプリが、いまは役割を分けてつながっています。</p>
+      <p class="hero-lead">勉強や研究で困ったことを見つけて、自分で決めた仕組みで解決してきた記録です。1つずつ作ったアプリが、いまは役割を分けてつながっています。</p>
     </section>
 
     <section id="system" aria-labelledby="system-h">
@@ -82,6 +82,17 @@
       </ul>
     </section>
 
+    <section id="works" aria-labelledby="works-h">
+      <h2 id="works-h" class="section-title">作品 <span class="count" id="works-count"></span></h2>
+      <ol class="work-list" id="work-list"></ol>
+    </section>
+
+    <section id="improvements" aria-labelledby="imp-h">
+      <h2 id="imp-h" class="section-title">改良・貢献 <span class="count" id="imp-count"></span></h2>
+      <p class="note">既存のものに手を入れたもの。元の作者と、自分が変えたところを分けて書いています。</p>
+      <ol class="work-list" id="imp-list"></ol>
+    </section>
+
     <section id="process" aria-labelledby="process-h">
       <h2 id="process-h" class="section-title">作り方：AI との分担</h2>
       <p class="note">コードを書くのはほとんど AI です。そのかわり、書く AI とチェックする AI を分け、決めたことはすべて台帳に残しています。</p>
@@ -123,17 +134,6 @@
           <li>進み具合は会話の記憶ではなく、プロジェクトごとの PROGRESS.md に書いてあることを正とする。</li>
         </ul>
       </div>
-    </section>
-
-    <section id="works" aria-labelledby="works-h">
-      <h2 id="works-h" class="section-title">作品 <span class="count" id="works-count"></span></h2>
-      <ol class="work-list" id="work-list"></ol>
-    </section>
-
-    <section id="improvements" aria-labelledby="imp-h">
-      <h2 id="imp-h" class="section-title">改良・貢献 <span class="count" id="imp-count"></span></h2>
-      <p class="note">既存のものに手を入れたもの。元の作者と、自分が変えたところを分けて書いています。</p>
-      <ol class="work-list" id="imp-list"></ol>
     </section>
 
     <section id="about" aria-labelledby="about-h">

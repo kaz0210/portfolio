@@ -744,6 +744,32 @@ main > section:last-of-type {
   color: var(--text-muted);
 }
 
+/* ---------- 作品一覧の「困りごと → 解決」（Gemini 案） ---------- */
+
+/* 困りごとと解決は別々の行に置き、斜め読みでも2つに分かれて見えるようにする */
+.row-desc .issue,
+.row-desc .solution {
+  display: block;
+}
+
+.row-desc .issue {
+  color: var(--text-muted);
+}
+
+.row-desc .solution {
+  margin-top: 0.15rem;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.row-desc .solution::before {
+  content: "→";
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--accent);
+  margin-right: 0.5rem;
+}
+
 /* ---------- Hero lead ---------- */
 
 .hero-lead {
@@ -823,9 +849,10 @@ a.flow-node:focus-visible {
   background-color: transparent;
 }
 
+/* Gemini 案：光らせるとサイバー風に見えるので、2pxの枠だけで主役を示す */
 .flow-hub {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent) inset, 0 0 24px rgba(200, 255, 46, 0.12);
+  border: 2px solid var(--accent);
+  box-shadow: none;
 }
 
 .flow-link {
@@ -844,8 +871,10 @@ a.flow-node:focus-visible {
 }
 
 .flow-link span {
+  max-width: 12em; /* 長いラベルは2行できれいに折る */
   font-size: 0.75rem;
-  line-height: 1.5;
+  line-height: 1.4;
+  text-align: center;
   color: var(--text-muted);
 }
 
@@ -903,8 +932,10 @@ a.flow-node:focus-visible {
   margin: 0 0 2rem;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* Gemini 案：横5列の短冊をやめて3列に */
+  gap: 1px; /* 箱どうしの区切りを1pxの線で見せる */
+  background-color: var(--line);
+  border: 1px solid var(--line);
   counter-reset: step;
 }
 
@@ -913,9 +944,20 @@ a.flow-node:focus-visible {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  padding: 1rem 1rem 1.1rem;
+  gap: 0.45rem;
+  padding: 1.5rem 1.35rem;
   border-top: 3px solid var(--line-strong);
+  background-color: var(--bg);
+}
+
+/* 3列のとき、最後の 05 は2列分の幅にして空きの枠を作らない */
+.process-steps li:nth-child(5) {
+  grid-column: span 2;
+}
+
+/* 自分が担う 01 と 05 は、背景も少し明るくする */
+.process-steps li:nth-child(1),
+.process-steps li:nth-child(5) {
   background-color: var(--bg-elevated);
 }
 
@@ -972,9 +1014,13 @@ a.flow-node:focus-visible {
 
 /* ---------- Responsive (Mobile <= 720px, safe at 375px) ---------- */
 
-@media (max-width: 960px) {
+@media (max-width: 860px) {
   .process-steps {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .process-steps li:nth-child(5) {
+    grid-column: auto;
   }
 
   .process-steps li {

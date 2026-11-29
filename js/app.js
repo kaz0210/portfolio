@@ -54,9 +54,16 @@
     var tags = el("ul", { class: "tags", "aria-label": "使った技術・分野" },
       (w.tags || []).map(function (t) { return el("li", { text: t }); }));
 
+    // 一覧では「困りごと → 解決」を出す。書いていない作品は一言の説明を出す
+    var desc = (w.issue && w.solution)
+      ? el("p", { class: "row-desc" }, [
+          el("span", { class: "issue", text: w.issue }),
+          el("span", { class: "solution", text: w.solution }),
+        ])
+      : textOrEmpty("p", w.oneLiner, "row-desc");
     var link = el("a", { class: "row-link", href: "work.html?id=" + encodeURIComponent(w.id) }, [
       el("h3", { class: "row-title", text: w.title }),
-      textOrEmpty("p", w.oneLiner, "row-desc"),
+      desc,
     ]);
     return el("li", { class: "work-row" }, [meta, link, w.tags && w.tags.length ? tags : null]);
   }
