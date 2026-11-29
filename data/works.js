@@ -42,7 +42,11 @@ window.WORKS = [
     },
     tech: ["Python", "HTML / CSS / JavaScript", "IndexedDB", "Playwright", "Git", "Claude Code・Codex"],
     links: [],
-    images: [],
+    // 画面はすべてデモ用の写し。問題は公開用に新しく作った簡単なもので、本人の学習記録は入っていない
+    images: [
+      { src: "images/ah-graded.webp", alt: "Academic Hub の解答画面。5択の問題に答えて採点し、正解と、かかった時間 0:02 が出ている", caption: "解いて採点したところ。正解かどうかと、かかった時間が出ます（問題は公開用に作ったデモです）" },
+      { src: "images/ah-after.webp", alt: "Academic Hub の問題一覧。1問ごとに ○・×・未 と秒数が並び、次の未回答へ・模試・成績のまとめのボタンがある", caption: "何問か解いたあとの一覧。1問ごとに ○・× とかかった秒数が残ります" },
+    ],
     log: [
       { date: "2026-10-15", text: "受け取った v3.5.19 を出発点にして、Git で管理し始めた。" },
       { date: "2026-10-24", text: "機能を広げすぎたと気づき、PDF の読み取りや復習ノートは Knowledge Hub に任せることにした。" },
@@ -112,7 +116,13 @@ window.WORKS = [
     },
     tech: ["Python", "SQLite", "unittest", "Git / GitHub", "Gemini", "Claude Code"],
     links: [],
-    images: [],
+    // 画面はすべて、試験用のダミーの研究データを一時フォルダに写して撮ったもの
+    images: [
+      { src: "images/rh-overview.webp", alt: "Research Hub の研究概要。研究課題、仮説ごとの検証の状態、根拠の番号、次にやることが並ぶ", caption: "研究概要。仮説ごとに、どこまで確かめたかと根拠の番号が一目で分かります（中身はテスト用のダミーです）" },
+      { src: "images/rh-map.webp", alt: "Research Hub のリサーチマップ。仮説ごとに文献・ノート・実験・データ・判断・論文の章のつながりを表にしたもの", caption: "リサーチマップ。仮説ごとに、文献・メモ・実験・データ・論文の章のつながりを1枚の表で見られます" },
+      { src: "images/rh-thesis.webp", alt: "Research Hub の論文画面。章ごとのエディタと、根拠を本文に入れる引用パレットがある", caption: "論文の画面。根拠を1クリックで本文に引用できます。AI が書いたまま確かめていないものには印が付きます" },
+      { src: "images/rh-data.webp", alt: "Research Hub のデータ解析画面。読み取り専用の生データと SHA-256、そこから作った集計表", caption: "データの画面。生のデータは読むだけで、SHA-256 で中身が変わっていないかを確かめます" },
+    ],
     log: [
       { date: "2026-10-22", text: "Gemini と画面の試作を作った。チェックで出た指摘（承認の状態がおかしい、二重に登録される）を直した。" },
       { date: "2026-11-15", text: "中身を作り始めた。最初の段階の通し試験で不具合が1件見つかり、直してから最初からやり直して合格。" },
