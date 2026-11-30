@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kaz の道具箱</title>
+  <meta name="description" content="問いと設計は自分で握り、実装は AI と分担する。学習や研究の課題を仕組みで解決してきたツールと設計の記録。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f3a5f'/%3E%3Cpath d='M9 23V9h8a5 5 0 0 1 0 10h-8' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="index.html" data-site="name">名前</a>
+      <nav aria-label="ページ内">
+        <a href="#system">全体像</a>
+        <a href="#works">作品</a>
+        <a href="#improvements" id="nav-improvements">改良</a>
+        <a href="#process">作り方</a>
+        <a href="#about">自己紹介</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Portfolio</p>
+      <h1 data-site="tagline">作ったものの記録</h1>
+      <p class="hero-lead">学習や研究の課題を、独自の仕組みで解決してきた記録です。実装には AI を活用していますが、「何を作るか」「どこを仕組みで固定し、どこを任せるか」「本当に目的に合っているか」の判断と責任はすべて自分が握っています。</p>
+    </section>
+
+    <section id="system" aria-labelledby="system-h">
+      <h2 id="system-h" class="section-title">全体像：役割を分けた3つのツール</h2>
+      <p class="note">当初は1つのアプリにすべての機能を詰め込んでいましたが、構造が肥大化したため設計を見直しました。万能な1つを目指すのではなく、目的を絞った小さなツールに分割し、決まった形式のデータだけを受け渡す構成にしています。</p>
+
+      <div class="flow" role="group" aria-label="3つのツールのつながりを表した図">
+        <div class="flow-col">
+          <div class="flow-node flow-source">
+            <span class="flow-kicker">元の資料</span>
+            <strong>問題集の PDF・論文・実験データ</strong>
+            <span class="flow-sub">読み取り専用（原本は変更しない）</span>
+          </div>
+        </div>
+
+        <div class="flow-link"><span>参照のみ</span></div>
+
+        <div class="flow-col">
+          <a class="flow-node flow-hub" href="work.html?id=knowledge-hub">
+            <span class="flow-kicker">整理・構造化</span>
+            <strong>Knowledge Hub</strong>
+            <span class="flow-sub">原本と照合し、問題データやメモに整形する</span>
+          </a>
+        </div>
+
+        <div class="flow-col flow-branches">
+          <div class="flow-branch">
+            <div class="flow-link"><span>自分が承認した問題のみ</span></div>
+            <a class="flow-node" href="work.html?id=academic-hub">
+              <span class="flow-kicker">実践：学習</span>
+              <strong>Academic Hub</strong>
+              <span class="flow-sub">演習を行い、1問ごとの解答時間を記録する</span>
+            </a>
+          </div>
+          <div class="flow-branch">
+            <div class="flow-link"><span>論文のメモ・注釈</span></div>
+            <a class="flow-node" href="work.html?id=research-hub">
+              <span class="flow-kicker">実践：研究</span>
+              <strong>Research Hub</strong>
+              <span class="flow-sub">主張と根拠を ID で紐づけて管理する</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <ul class="flow-notes">
+        <li><strong>権限を絞った一方通行の連携</strong>：原本や上流のデータは読み取り専用とし、下流のツールから書き換えられない構造にしています。各ツールは単体でも動作します。</li>
+        <li><strong>AI の出力は「未検証の下書き」として分離</strong>：Research Hub では AI に渡す資料をファイルで書き出し、返ってきた結果は人が検証するまで正式なデータに混ぜません。</li>
+        <li><strong>繰り返す手順は「型」として資産化</strong>：進捗管理や本番環境との照合手順は、毎回指示し直すのではなく、<a href="work.html?id=claude-skills">自作のスキル（型）</a>として共通化しています。</li>
+      </ul>
+    </section>
+
+    <section id="works" aria-labelledby="works-h">
+      <h2 id="works-h" class="section-title">作品 <span class="count" id="works-count"></span></h2>
+      <ol class="work-list" id="work-list"></ol>
+    </section>
+
+    <section id="improvements" aria-labelledby="imp-h">
+      <h2 id="imp-h" class="section-title">改良・貢献 <span class="count" id="imp-count"></span></h2>
+      <p class="note">既存のツールに手を加えたものです。元の作者による設計と、自分が変更・追加した箇所を明確に分けて記載しています。</p>
+      <ol class="work-list" id="imp-list"></ol>
+    </section>
+
+    <section id="process" aria-labelledby="process-h">
+      <h2 id="process-h" class="section-title">開発プロセス：問いと責任は人が握り、作業を分担する</h2>
+      <p class="note">コードを書く作業は AI に任せていますが、主語は常に自分にあります。何を作るかを決め、実装と監査の役割を分け、最終的な検証と責任を自分で引き受ける運用を徹底しています。</p>
+
+      <ol class="process-steps">
+        <li>
+          <span class="step-who">自分</span>
+          <strong>問いを立て、作業範囲を決める</strong>
+          <p>何を実現したいのか、今回はどこまでやるのかを言語化します。手を出さない領域もあらかじめ明文化します。</p>
+        </li>
+        <li>
+          <span class="step-who">Claude Code</span>
+          <strong>実装計画と合格基準を固める</strong>
+          <p>変更内容と完了条件を先に書き出させ、自分の目的に合っていると判断するまで実装には進みません。</p>
+        </li>
+        <li>
+          <span class="step-who">Claude Code</span>
+          <strong>固定すべき処理を実装し、テストを通す</strong>
+          <p>検証用の複製環境でコードを書き、自動テストをすべて通過させます。本番のデータは書き換えさせません（変わっていないかを確かめるために読むだけです）。</p>
+        </li>
+        <li>
+          <span class="step-who">別の AI</span>
+          <strong>第三者として監査する</strong>
+          <p>実装とは別のセッションや異なるモデル（Claude・Gemini・ChatGPT）に監査役を任せ、リスクや抜け漏れを重要度別に記録・修正します。</p>
+        </li>
+        <li>
+          <span class="step-who">自分</span>
+          <strong>実機で検証し、責任を持って本番へ反映する</strong>
+          <p>「動いた」で止めず、自分の手で動作と安全性を確かめたうえで、手順書どおりに本番へ入れ替えます。反映前後でファイルに不整合がないかも照合します。</p>
+        </li>
+      </ol>
+
+      <div class="process-rules">
+        <h3>運用の原則</h3>
+        <ul class="bullets">
+          <li><strong>権限（鍵）で守る</strong>：本番環境の変更やデータ構造に関わる操作、想定外の事象が起きた際は必ず停止して確認させます。公開や push の権限は AI に渡しません。</li>
+          <li><strong>前提と履歴を外部に書き出す</strong>：AI は記憶を保持し続けられないため、決定事項や検証結果は台帳に追記します。過去の記録は消さず、訂正も追記で履歴を残します。</li>
+          <li><strong>「未確認」を完了にしない</strong>：検証が済んでいない項目は「未確認」と明記し、それらしい出力をそのまま採用しません。</li>
+          <li><strong>正本はファイルに置く</strong>：作業の進捗は会話の流れに頼らず、プロジェクトごとに管理している PROGRESS.md を唯一の正本とします。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-h">
+      <h2 id="about-h" class="section-title">自己紹介</h2>
+      <p id="about-text" class="prose"></p>
+      <ul class="contacts" id="contacts"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><small>© 2026 kaz. 掲載している画面画像は、すべてデモ・テスト用のデータを用いて撮影したものです。文章および画像の無断転載はご遠慮ください。</small></div>
+  </footer>
+
+  <noscript><p class="wrap">このページは JavaScript で作品一覧を表示します。</p></noscript>
+  <script src="data/works.js"></script>
+  <script src="../private/works.private.js" onerror="this.remove()"></script>
+  <script src="js/app.js"></script>
+  <script>Portfolio.renderIndex();</script>
+</body>
+</html>

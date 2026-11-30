@@ -1,8 +1,5 @@
-# 非公開の作品データ（自分の PC でだけ表示する）
-data/works.private.js
-
-# 以前のデザインの控え
-css/style.claude.css
+# 公開しないもの（非公開の作品データ・以前のデザインの控え）。自分の PC でだけ使う
+private/
 
 # 開発用の設定
 .claude/
@@ -12,5 +9,5 @@ Thumbs.db
 desktop.ini
 .DS_Store
 
-# Gemini などに見せるための画面の写し（公開しない）
+# Gemini などに見せるための画面の写し・確認用の作業フォルダ（公開しない）
 _review/

@@ -34,7 +34,7 @@
   }
 
   function safeUrl(url) {
-    return /^(https?:|mailto:|\.{0,2}\/|[\w-]+\.html|images\/)/i.test(url) ? url : "#";
+    return /^(https?:|mailto:|\.{0,2}\/|[\w-]+\.html|images\/|evidence\/)/i.test(url) ? url : "#";
   }
 
   function fillSite() {
@@ -165,6 +165,18 @@
           img.caption ? el("figcaption", { text: img.caption }) : null,
         ]);
       })));
+    }
+
+    if (!isEmpty(w.evidence)) {
+      root.appendChild(section("確かめられる記録", [
+        el("p", { class: "note", text: "上に書いたこと（テストの件数、本番の入れ替え、実際の中身など）は、次の記録で確かめられます。" }),
+        el("ul", { class: "bullets" }, w.evidence.map(function (e) {
+          return el("li", {}, [
+            el("a", { href: safeUrl(e.url), text: e.label }),
+            e.note ? el("span", { class: "evidence-note", text: "　" + e.note }) : null,
+          ]);
+        })),
+      ]));
     }
 
     root.appendChild(section("記録", [

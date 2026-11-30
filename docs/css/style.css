@@ -1219,3 +1219,6 @@ a.flow-node:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+/* 数字の確かめ方：リンクの横の補足 */
+.evidence-note { color: var(--text-muted); font-size: .9em; }
+
