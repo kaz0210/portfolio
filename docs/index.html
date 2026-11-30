@@ -37,27 +37,25 @@
       <p class="note">当初は1つのアプリにすべての機能を詰め込んでいましたが、構造が肥大化したため設計を見直しました。万能な1つを目指すのではなく、目的を絞った小さなツールに分割し、決まった形式のデータだけを受け渡す構成にしています。</p>
 
       <div class="flow" role="group" aria-label="3つのツールのつながりを表した図">
-        <div class="flow-col">
-          <div class="flow-node flow-source">
-            <span class="flow-kicker">元の資料</span>
-            <strong>問題集の PDF・論文・実験データ</strong>
-            <span class="flow-sub">読み取り専用（原本は変更しない）</span>
-          </div>
+        <div class="flow-node flow-source">
+          <span class="flow-kicker">元の資料</span>
+          <strong>問題集の PDF・論文・実験データ</strong>
+          <span class="flow-sub">読み取り専用（原本は変更しない）</span>
         </div>
 
-        <div class="flow-link"><span>参照のみ</span></div>
+        <div class="flow-pipe"><span class="flow-label">参照のみ</span></div>
 
-        <div class="flow-col">
-          <a class="flow-node flow-hub" href="work.html?id=knowledge-hub">
-            <span class="flow-kicker">整理・構造化</span>
-            <strong>Knowledge Hub</strong>
-            <span class="flow-sub">原本と照合し、問題データやメモに整形する</span>
-          </a>
-        </div>
+        <a class="flow-node flow-hub" href="work.html?id=knowledge-hub">
+          <span class="flow-kicker">整理・構造化</span>
+          <strong>Knowledge Hub</strong>
+          <span class="flow-sub">原本と照合し、問題データやメモに整形する</span>
+        </a>
 
-        <div class="flow-col flow-branches">
+        <div class="flow-bus" aria-hidden="true"></div>
+
+        <div class="flow-out">
           <div class="flow-branch">
-            <div class="flow-link"><span>自分が承認した問題のみ</span></div>
+            <div class="flow-wire"><span class="flow-label">自分が承認した問題のみ</span></div>
             <a class="flow-node" href="work.html?id=academic-hub">
               <span class="flow-kicker">実践：学習</span>
               <strong>Academic Hub</strong>
@@ -65,7 +63,7 @@
             </a>
           </div>
           <div class="flow-branch">
-            <div class="flow-link"><span>論文のメモ・注釈</span></div>
+            <div class="flow-wire"><span class="flow-label">論文のメモ・注釈</span></div>
             <a class="flow-node" href="work.html?id=research-hub">
               <span class="flow-kicker">実践：研究</span>
               <strong>Research Hub</strong>
@@ -98,30 +96,41 @@
       <p class="note">コードを書く作業は AI に任せていますが、主語は常に自分にあります。何を作るかを決め、実装と監査の役割を分け、最終的な検証と責任を自分で引き受ける運用を徹底しています。</p>
 
       <ol class="process-steps">
-        <li>
-          <span class="step-who">自分</span>
-          <strong>問いを立て、作業範囲を決める</strong>
-          <p>何を実現したいのか、今回はどこまでやるのかを言語化します。手を出さない領域もあらかじめ明文化します。</p>
+        <li class="is-me">
+          <div class="step-box">
+            <span class="step-who">自分</span>
+            <strong>問いを立て、作業範囲を決める</strong>
+            <p>何を実現したいのか、今回はどこまでやるのかを言語化します。手を出さない領域もあらかじめ明文化します。</p>
+          </div>
         </li>
         <li>
-          <span class="step-who">Claude Code</span>
-          <strong>実装計画と合格基準を固める</strong>
-          <p>変更内容と完了条件を先に書き出させ、自分の目的に合っていると判断するまで実装には進みません。</p>
+          <div class="step-box">
+            <span class="step-who">Claude Code</span>
+            <strong>実装計画と合格基準を固める</strong>
+            <p>変更内容と完了条件を先に書き出させ、自分の目的に合っていると判断するまで実装には進みません。</p>
+          </div>
         </li>
         <li>
-          <span class="step-who">Claude Code</span>
-          <strong>固定すべき処理を実装し、テストを通す</strong>
-          <p>検証用の複製環境でコードを書き、自動テストをすべて通過させます。本番のデータは書き換えさせません（変わっていないかを確かめるために読むだけです）。</p>
+          <div class="step-box">
+            <span class="step-who">Claude Code</span>
+            <strong>固定すべき処理を実装し、テストを通す</strong>
+            <p>検証用の複製環境でコードを書き、自動テストをすべて通過させます。本番のデータは書き換えさせません（変わっていないかを確かめるために読むだけです）。</p>
+          </div>
         </li>
         <li>
-          <span class="step-who">別の AI</span>
-          <strong>第三者として監査する</strong>
-          <p>実装とは別のセッションや異なるモデル（Claude・Gemini・ChatGPT）に監査役を任せ、リスクや抜け漏れを重要度別に記録・修正します。</p>
+          <p class="step-note">ここから、作った AI とは別の目で見る</p>
+          <div class="step-box">
+            <span class="step-who">別の AI</span>
+            <strong>第三者として監査する</strong>
+            <p>実装とは別のセッションや異なるモデル（Claude・Gemini・ChatGPT）に監査役を任せ、リスクや抜け漏れを重要度別に記録・修正します。</p>
+          </div>
         </li>
-        <li>
-          <span class="step-who">自分</span>
-          <strong>実機で検証し、責任を持って本番へ反映する</strong>
-          <p>「動いた」で止めず、自分の手で動作と安全性を確かめたうえで、手順書どおりに本番へ入れ替えます。反映前後でファイルに不整合がないかも照合します。</p>
+        <li class="is-me">
+          <div class="step-box">
+            <span class="step-who">自分</span>
+            <strong>実機で検証し、責任を持って本番へ反映する</strong>
+            <p>「動いた」で止めず、自分の手で動作と安全性を確かめたうえで、手順書どおりに本番へ入れ替えます。反映前後でファイルに不整合がないかも照合します。</p>
+          </div>
         </li>
       </ol>
 

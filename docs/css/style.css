@@ -832,33 +832,18 @@ main > section:last-of-type {
   color: var(--text-muted);
 }
 
-/* ---------- 全体像（3つのアプリのつながり） ---------- */
+/* ---------- 全体像（3つのツールのつながり）：A1 配管・回路図 ---------- */
+/* 直角の線と矢じりで「一方通行」と「Knowledge Hub から2つに分かれる」ことを見せる */
 
 .flow {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.1fr) minmax(0, 1.6fr);
+  grid-template-columns: minmax(0, 1fr) 6rem minmax(0, 1.1fr) 1.5rem minmax(0, 1.6fr);
   align-items: center;
-  gap: 0 0.25rem;
   margin: 0.5rem 0 1.75rem;
 }
 
-.flow-col {
-  min-width: 0;
-}
-
-.flow-branches {
-  display: grid;
-  gap: 1rem;
-}
-
-.flow-branch {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 0.25rem;
-}
-
 .flow-node {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
@@ -870,10 +855,30 @@ main > section:last-of-type {
   transition: border-color 0.18s ease, background-color 0.18s ease;
 }
 
+/* 押せる箱には右上に ↗ を付ける */
+a.flow-node {
+  padding-right: 2rem;
+}
+
+a.flow-node::after {
+  content: "↗";
+  position: absolute;
+  top: 0.7rem;
+  right: 0.8rem;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  transition: color 0.18s ease;
+}
+
 a.flow-node:hover,
 a.flow-node:focus-visible {
   border-color: var(--accent);
   background-color: var(--bg-hover);
+}
+
+a.flow-node:hover::after,
+a.flow-node:focus-visible::after {
+  color: var(--accent);
 }
 
 .flow-node strong {
@@ -904,41 +909,78 @@ a.flow-node:focus-visible {
 /* Gemini 案：光らせるとサイバー風に見えるので、2pxの枠だけで主役を示す */
 .flow-hub {
   border: 2px solid var(--accent);
-  box-shadow: none;
 }
 
-.flow-link {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-width: 5.5rem;
-  max-width: 8.5rem;
-  padding-inline: 0.25rem;
-  text-align: center;
+/* 線（元の資料 → Knowledge Hub、分岐の枝） */
+.flow-pipe,
+.flow-wire,
+.flow-bus {
+  position: relative;
+  height: 2px;
+  background-color: var(--accent);
 }
 
-.flow-branch .flow-link {
-  width: 8.5rem; /* 2本の矢印の長さをそろえ、右の箱の左端をそろえる */
+/* 矢じり */
+.flow-pipe::after,
+.flow-wire::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: -5px;
+  border-left: 8px solid var(--accent);
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
 }
 
-.flow-link span {
-  max-width: 12em; /* 長いラベルは2行できれいに折る */
+/* 線の上の条件 */
+.flow-label {
+  position: absolute;
+  bottom: 0.5rem;
   font-size: 0.75rem;
   line-height: 1.4;
-  text-align: center;
   color: var(--text-muted);
 }
 
-.flow-link::after {
+.flow-pipe .flow-label {
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.flow-wire .flow-label {
+  left: 0.6rem;
+  width: 7rem;
+}
+
+.flow-out {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.flow-branch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  align-items: center;
+}
+
+/* 2本の枝をつなぐ縦の線 */
+.flow-branch::before {
   content: "";
-  display: block;
-  width: 100%;
-  height: 2px;
-  margin-top: 0.35rem;
-  background: linear-gradient(to right, var(--line-strong), var(--accent));
-  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%);
-  min-height: 2px;
+  position: absolute;
+  left: 0;
+  width: 2px;
+  background-color: var(--accent);
+}
+
+.flow-branch:first-child::before {
+  top: 50%;
+  bottom: -0.75rem;
+}
+
+.flow-branch:last-child::before {
+  top: -0.75rem;
+  bottom: 50%;
 }
 
 .flow-notes {
@@ -977,47 +1019,87 @@ a.flow-node:focus-visible {
   text-underline-offset: 4px;
 }
 
-/* ---------- 作り方（AI との分担） ---------- */
+/* ---------- 作り方（AI との分担）：B3 縦の手順書 ---------- */
+/* 左に番号の軸。自分の段は軸に寄せて実線、AI の段は一段下げて破線 */
 
 .process-steps {
+  position: relative;
   list-style: none;
   margin: 0 0 2rem;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)); /* Gemini 案：横5列の短冊をやめて3列に */
-  gap: 1px; /* 箱どうしの区切りを1pxの線で見せる */
-  background-color: var(--line);
-  border: 1px solid var(--line);
+  max-width: 840px;
   counter-reset: step;
+}
+
+.process-steps::before {
+  content: "";
+  position: absolute;
+  left: 1.1rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  border-left: 2px solid var(--line-strong);
 }
 
 .process-steps li {
   counter-increment: step;
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  padding: 1.5rem 1.35rem;
-  border-left: 3px solid var(--line-strong); /* Gemini 案：上辺の線は段の区切りに見えるので左辺にそろえる */
-  background-color: var(--bg);
+  padding: 0 0 1.6rem 3.4rem;
 }
 
-/* 3列のとき、最後の 05 は2列分の幅にして空きの枠を作らない */
-.process-steps li:nth-child(5) {
-  grid-column: span 2;
-}
-
-/* 自分が担う 01 と 05 は、背景も少し明るくする */
-.process-steps li:nth-child(1),
-.process-steps li:nth-child(5) {
-  background-color: var(--bg-elevated);
+.process-steps li:last-child {
+  padding-bottom: 0;
 }
 
 .process-steps li::before {
   content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2.3rem;
+  height: 2.3rem;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--line-strong);
+  border-radius: 50%;
+  background-color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.step-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-left: 1.5rem;
+  padding: 1rem 1.2rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.process-steps li.is-me::before {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.process-steps li.is-me .step-box {
+  margin-left: 0;
+  border: 1px solid var(--accent);
+  background-color: var(--bg-elevated);
+}
+
+/* 区切りの文がある段は、番号の丸を箱の高さに合わせる */
+.process-steps li:has(.step-note)::before {
+  top: 2.15rem;
+}
+
+/* 03 と 04 のあいだの区切り */
+.step-note {
+  margin: 0 0 0.9rem 1.5rem;
+  padding-top: 0.4rem;
+  border-top: 1px dashed var(--accent);
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  font-weight: 600;
   color: var(--text-muted);
 }
 
@@ -1032,13 +1114,7 @@ a.flow-node:focus-visible {
   color: var(--text);
 }
 
-.process-steps li:nth-child(1),
-.process-steps li:nth-child(5) {
-  border-left-color: var(--accent);
-}
-
-.process-steps li:nth-child(1) .step-who,
-.process-steps li:nth-child(5) .step-who {
+.process-steps li.is-me .step-who {
   background-color: var(--accent);
   border-color: var(--accent);
   color: var(--accent-ink);
@@ -1067,55 +1143,85 @@ a.flow-node:focus-visible {
 /* ---------- Responsive (Mobile <= 720px, safe at 375px) ---------- */
 
 @media (max-width: 860px) {
-  .process-steps {
+  /* 図は縦に並べ、左の縦線から2つに枝分かれさせる */
+  .flow {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .process-steps li:nth-child(5) {
-    grid-column: auto;
-  }
-
-  .process-steps li {
-    border-top: none;
-    border-left: 3px solid var(--line-strong);
-  }
-
-  .process-steps li:nth-child(1),
-  .process-steps li:nth-child(5) {
-    border-left-color: var(--accent);
-  }
-}
-
-@media (max-width: 860px) {
-  /* 図は縦に並べ、矢印を下向きにする */
-  .flow,
-  .flow-branch {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .flow-link,
-  .flow-branch .flow-link {
-    width: auto;
-    max-width: none;
-    min-width: 0;
-    flex-direction: row;
-    gap: 0.6rem;
-    padding-block: 0.35rem;
-  }
-
-  .flow-link::after {
+  .flow-pipe {
     width: 2px;
-    height: 1.75rem;
-    margin-top: 0;
-    order: -1;
-    background: linear-gradient(to bottom, var(--line-strong), var(--accent));
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), 50% 100%, 0 calc(100% - 6px));
+    height: 3rem;
+    margin-left: 1.5rem;
   }
 
-  .flow-branches {
-    gap: 0;
-    padding-left: 1rem;
-    border-left: 1px dashed var(--line-strong);
+  .flow-pipe .flow-label {
+    left: 1rem;
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .flow-pipe::after {
+    right: auto;
+    left: -5px;
+    top: auto;
+    bottom: -2px;
+    border-top: 8px solid var(--accent);
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-bottom: 0;
+  }
+
+  .flow-bus {
+    width: 2px;
+    height: 1.25rem;
+    margin-left: 1.5rem;
+  }
+
+  .flow-out {
+    margin-left: 1.5rem;
+    gap: 1rem;
+  }
+
+  .flow-branch {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    padding-top: 1.6rem;
+  }
+
+  .flow-wire {
+    position: static;
+  }
+
+  .flow-wire::after {
+    position: absolute;
+    right: auto;
+    left: calc(2rem - 8px);
+    top: calc(1.6rem + (100% - 1.6rem) / 2 - 6px);
+  }
+
+  .flow-wire .flow-label {
+    left: 2rem;
+    top: 0;
+    bottom: auto;
+    width: auto;
+  }
+
+  .flow-branch:first-child .flow-label::before {
+    content: "├ ";
+  }
+
+  .flow-branch:last-child .flow-label::before {
+    content: "└ ";
+  }
+
+  .flow-branch:first-child::before {
+    top: -1rem;
+    bottom: -1rem;
+  }
+
+  .flow-branch:last-child::before {
+    top: -1rem;
+    bottom: calc(50% - 0.8rem);
   }
 }
 
