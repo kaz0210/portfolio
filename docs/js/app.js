@@ -4,6 +4,8 @@
   "use strict";
 
   var EMPTY = "未記入";
+  // 「確かめられる記録」の前置き。作品ごとに evidenceIntro を書けば、そちらを出す
+  var EVIDENCE_INTRO = "上に書いたことは、次の記録で確かめられます。";
   var SITE = window.SITE || {};
   // 非公開の作品（data/works.private.js）は、ファイルがあるときだけ足す
   var WORKS = (window.WORKS || []).concat(window.PRIVATE_WORKS || []);
@@ -35,6 +37,18 @@
 
   function safeUrl(url) {
     return /^(https?:|mailto:|\.{0,2}\/|[\w-]+\.html|images\/|evidence\/)/i.test(url) ? url : "#";
+  }
+
+  // log・decisions を日付の古い順に並べる（"2026-11" と "2026-11-29" が混ざっても文字の順で比べられる）。
+  // 同じ日付どうしは、書いた順のまま
+  function byDate(items) {
+    return items
+      .map(function (item, i) { return { item: item, i: i }; })
+      .sort(function (a, b) {
+        var da = a.item.date || "", db = b.item.date || "";
+        return da < db ? -1 : da > db ? 1 : a.i - b.i;
+      })
+      .map(function (x) { return x.item; });
   }
 
   function fillSite() {
@@ -100,6 +114,57 @@
     });
   }
 
+  /* ---------- 画面の拡大表示 ----------
+     画像はリンクで包んであるので、JavaScript がなくても画像そのものが開く。
+     dialog が使えるブラウザでは、ページを離れずに元の大きさで見せる。 */
+
+  var zoomDialog = null;
+
+  function getZoomDialog() {
+    if (zoomDialog) return zoomDialog;
+    var img = el("img", { class: "zoom-img", alt: "" });
+    var close = el("button", { type: "button", class: "zoom-close", text: "閉じる" });
+    zoomDialog = el("dialog", { class: "zoom", "aria-label": "拡大した画面" }, [
+      el("div", { class: "zoom-bar" }, [
+        el("p", { class: "zoom-hint", text: "元の大きさで表示しています。はみ出した分はスクロールで見られます" }),
+        close,
+      ]),
+      el("div", { class: "zoom-body" }, [img]),
+    ]);
+    close.addEventListener("click", function () { zoomDialog.close(); });
+    // 画像の外側（暗いところ）を押しても閉じる
+    zoomDialog.addEventListener("click", function (e) {
+      if (e.target === zoomDialog) zoomDialog.close();
+    });
+    document.body.appendChild(zoomDialog);
+    return zoomDialog;
+  }
+
+  function openZoom(e) {
+    if (typeof HTMLDialogElement !== "function") return; // 古いブラウザは画像そのものを開く
+    e.preventDefault();
+    var src = e.currentTarget.querySelector("img");
+    var dialog = getZoomDialog();
+    var img = dialog.querySelector(".zoom-img");
+    img.src = src.src;
+    img.alt = src.alt;
+    dialog.showModal();
+    dialog.querySelector(".zoom-body").scrollTo(0, 0);
+  }
+
+  function shot(img, i) {
+    var src = safeUrl(img.src);
+    var link = el("a", { class: "shot-zoom", href: src }, [
+      el("img", { src: src, alt: img.alt || "", loading: i === 0 ? "eager" : "lazy" }),
+      el("span", { class: "shot-zoom-label", text: "タップで拡大" }),
+    ]);
+    link.addEventListener("click", openZoom);
+    return el("figure", { class: "shot" }, [
+      link,
+      img.caption ? el("figcaption", { text: img.caption }) : null,
+    ]);
+  }
+
   /* ---------- 作品ページ ---------- */
 
   function section(title, body) {
@@ -159,17 +224,12 @@
     }
 
     if (!isEmpty(w.images)) {
-      root.appendChild(section("画面", w.images.map(function (img, i) {
-        return el("figure", { class: "shot" }, [
-          el("img", { src: safeUrl(img.src), alt: img.alt || "", loading: i === 0 ? "eager" : "lazy" }),
-          img.caption ? el("figcaption", { text: img.caption }) : null,
-        ]);
-      })));
+      root.appendChild(section("画面", w.images.map(shot)));
     }
 
     if (!isEmpty(w.evidence)) {
       root.appendChild(section("確かめられる記録", [
-        el("p", { class: "note", text: "上に書いたこと（テストの件数、本番の入れ替え、実際の中身など）は、次の記録で確かめられます。" }),
+        el("p", { class: "note", text: w.evidenceIntro || EVIDENCE_INTRO }),
         el("ul", { class: "bullets" }, w.evidence.map(function (e) {
           return el("li", {}, [
             el("a", { href: safeUrl(e.url), text: e.label }),
@@ -182,14 +242,14 @@
     root.appendChild(section("記録", [
       el("p", { class: "note", text: "いつ何をしたか。細部を忘れないための欄です。" }),
       isEmpty(w.log) ? el("p", { class: "empty", text: EMPTY })
-        : el("ol", { class: "timeline" }, w.log.map(function (e) {
+        : el("ol", { class: "timeline" }, byDate(w.log).map(function (e) {
             return el("li", {}, [el("time", { text: e.date || "" }), el("p", { text: e.text || "" })]);
           })),
     ]));
 
     root.appendChild(section("判断とその理由", [
       isEmpty(w.decisions) ? el("p", { class: "empty", text: EMPTY })
-        : el("ol", { class: "decisions" }, w.decisions.map(function (d) {
+        : el("ol", { class: "decisions" }, byDate(w.decisions).map(function (d) {
             return el("li", {}, [
               el("p", { class: "decision" }, [d.date ? el("time", { text: d.date }) : null, d.decision || ""]),
               textOrEmpty("p", d.reason ? "理由：" + d.reason : "", "reason"),
