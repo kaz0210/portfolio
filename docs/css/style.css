@@ -383,7 +383,7 @@ main > section:last-of-type {
   transform: translate(3px, -3px);
 }
 
-/* 画面のある作品は、文字の右に小さなサムネイルを置く */
+/* サムネイル（作品ごとの図柄）のある作品は、文字の右に小さく置く */
 .row-link.has-thumb {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 176px;
@@ -395,7 +395,6 @@ main > section:last-of-type {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  object-position: left top;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   transition: border-color 0.18s ease;

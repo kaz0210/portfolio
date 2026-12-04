@@ -13,7 +13,8 @@
   - comingSoon に一言書くと「準備中」の作品になり、作品ページには決まっていること（時期・状態・技術・できること）と
     その一言だけが出ます。中身が書けるようになったら comingSoon を消して、ほかの作品と同じ欄を埋めます。
   - issue（困りごと）と solution（解決）を両方書くと、トップの一覧に「困りごと → 解決」で出ます。
-  - images の1枚目は、トップの一覧のサムネイルにも使われます。
+  - thumb はトップの一覧のサムネイル（images/thumbs/ の SVG）です。描き方は SVG の先頭のコメントにそろえてあります。
+    1つずつ差し替えられ、書かなければ一覧は文字だけで並びます。作品ページの画面（images）とは別です。
 
   2026-11-29 第3版：文章を「AI っぽくない、本人の言葉」に寄せて書き直した。
   事実は第2版と同じ（PROGRESS.md・台帳・Claude Code と Gemini の会話の記録から）。
@@ -31,6 +32,7 @@ window.SITE = {
 window.WORKS = [
   {
     id: "academic-hub",
+    thumb: "images/thumbs/academic-hub.svg",
     title: "Academic Hub",
     kind: "original",
     public: true,
@@ -85,6 +87,7 @@ window.WORKS = [
   },
   {
     id: "knowledge-hub",
+    thumb: "images/thumbs/knowledge-hub.svg",
     title: "Knowledge Hub",
     kind: "original",
     public: true,
@@ -128,6 +131,7 @@ window.WORKS = [
   },
   {
     id: "research-hub",
+    thumb: "images/thumbs/research-hub.svg",
     title: "Research Hub",
     kind: "original",
     public: true,
@@ -179,6 +183,7 @@ window.WORKS = [
   },
   {
     id: "academic-slide-style",
+    thumb: "images/thumbs/academic-slide-style.svg",
     title: "Academic Slide Style",
     kind: "original",
     public: true,
@@ -224,6 +229,7 @@ window.WORKS = [
   },
   {
     id: "claude-skills",
+    thumb: "images/thumbs/claude-skills.svg",
     title: "Claude Code 用の自作スキル",
     kind: "original",
     public: true,
@@ -267,6 +273,7 @@ window.WORKS = [
   },
   {
     id: "unity-desk-character",
+    thumb: "images/thumbs/unity-desk-character.svg",
     title: "立体ディスプレイで動くデスクトップキャラクター",
     kind: "original",
     public: true,
@@ -306,6 +313,7 @@ window.WORKS = [
   },
   {
     id: "travel-app",
+    thumb: "images/thumbs/travel-app.svg",
     title: "グループ旅行アプリ",
     kind: "original",
     public: true,
@@ -320,6 +328,7 @@ window.WORKS = [
   },
   {
     id: "moving-app",
+    thumb: "images/thumbs/moving-app.svg",
     title: "引越しアプリ（予定）",
     kind: "original",
     public: true,

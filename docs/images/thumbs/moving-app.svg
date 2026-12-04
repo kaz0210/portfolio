@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none" stroke="#c8ff2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 一覧のサムネイル。描き方は8つ共通：320×200、色は黄緑 #c8ff2e（CSS の accent）と黒 #13171d（CSS の bg-elevated）だけ、
+       主線は3px、補助線は不透明度0.4、面は不透明度0.15。背景の方眼もそろえる。 -->
+  <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke-width="1" stroke-opacity=".08"/></pattern></defs>
+  <rect width="320" height="200" fill="#13171d" stroke="none"/>
+  <rect width="320" height="200" fill="url(#grid)" stroke="none"/>
+  <title>間取りに家具を置いてみる</title>
+  <path d="M52 40h216v120H52z"/>
+  <path d="M176 40v48"/>
+  <rect x="64" y="52" width="56" height="28" rx="2" stroke-opacity=".4"/>
+  <rect x="192" y="52" width="60" height="36" rx="2" stroke-opacity=".4"/>
+  <rect x="64" y="116" width="36" height="32" rx="2" stroke-opacity=".4"/>
+  <rect x="124" y="108" width="56" height="38" rx="2" stroke-dasharray="6 6"/>
+  <path d="M220 127h-28M198 121l-6 6 6 6"/>
+  <rect x="226" y="114" width="30" height="26" rx="2" fill="#c8ff2e" fill-opacity=".15"/>
+</svg>

@@ -77,9 +77,10 @@
           el("span", { class: "solution", text: w.solution }),
         ])
       : textOrEmpty("p", w.oneLiner, "row-desc");
-    // サムネイルは画面の1枚目。画面のない作品は文字だけで並ぶ
-    var thumb = isEmpty(w.images) ? null
-      : el("img", { class: "row-thumb", src: safeUrl(w.images[0].src), alt: "", loading: "lazy" });
+    // サムネイルは作品ごとの図柄（works.js の thumb）。ない作品は文字だけで並ぶ
+    var thumb = w.thumb
+      ? el("img", { class: "row-thumb", src: safeUrl(w.thumb), alt: "", loading: "lazy" })
+      : null;
     var link = el("a", { class: thumb ? "row-link has-thumb" : "row-link", href: "work.html?id=" + encodeURIComponent(w.id) }, [
       el("div", { class: "row-text" }, [el("h3", { class: "row-title", text: w.title }), desc]),
       thumb,
