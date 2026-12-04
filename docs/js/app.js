@@ -61,8 +61,10 @@
   /* ---------- 一覧 ---------- */
 
   function workRow(w) {
+    // 準備中の作品は、時期が空でも「未記入」を出さない
+    var period = w.period || (w.comingSoon ? "" : "時期 未記入");
     var meta = el("p", { class: "row-meta" }, [
-      el("span", { text: w.period || "時期 未記入" }),
+      period ? el("span", { text: period }) : null,
       w.status ? el("span", { class: "status", text: w.status }) : null,
     ]);
     var tags = el("ul", { class: "tags", "aria-label": "使った技術・分野" },
@@ -171,6 +173,30 @@
     return el("section", { class: "work-section" }, [el("h2", { class: "section-title", text: title })].concat(body));
   }
 
+  // 時期・状態・技術。準備中の作品では、空の欄は出さない
+  function facts(w) {
+    var rows = [["時期", w.period], ["状態", w.status], ["技術", (w.tech || []).join("、")]];
+    var out = [];
+    rows.forEach(function (r) {
+      if (w.comingSoon && isEmpty(r[1])) return;
+      out.push(el("dt", { text: r[0] }), textOrEmpty("dd", r[1]));
+    });
+    return out;
+  }
+
+  function featuresSection(features) {
+    return section("できること", [
+      el("ul", { class: "bullets features" }, features.map(function (f) { return el("li", { text: f }); })),
+    ]);
+  }
+
+  // 読み終えたあとに一覧へ戻れるように
+  function backLink() {
+    return el("p", { class: "work-back" }, [
+      el("a", { href: "index.html#works", text: "← 作品一覧へ戻る" }),
+    ]);
+  }
+
   function renderWork() {
     fillSite();
     var id = new URLSearchParams(location.search).get("id");
@@ -189,12 +215,16 @@
       el("p", { class: "eyebrow", text: w.kind === "improvement" ? "改良・貢献" : "作品" }),
       el("h1", { text: w.title }),
       textOrEmpty("p", w.oneLiner, "lead"),
-      el("dl", { class: "facts" }, [
-        el("dt", { text: "時期" }), textOrEmpty("dd", w.period),
-        el("dt", { text: "状態" }), textOrEmpty("dd", w.status),
-        el("dt", { text: "技術" }), textOrEmpty("dd", (w.tech || []).join("、")),
-      ]),
+      el("dl", { class: "facts" }, facts(w)),
     ]));
+
+    // 準備中の作品は、決まっていることだけを出して終える（空の欄に「未記入」を並べない）
+    if (w.comingSoon) {
+      root.appendChild(section("このページについて", [el("p", { class: "prose", text: w.comingSoon })]));
+      if (!isEmpty(w.features)) root.appendChild(featuresSection(w.features));
+      root.appendChild(backLink());
+      return;
+    }
 
     if (w.kind === "improvement") {
       var cr = w.credits || {};
@@ -217,11 +247,7 @@
       ]),
     ]));
 
-    if (!isEmpty(w.features)) {
-      root.appendChild(section("できること", [
-        el("ul", { class: "bullets features" }, w.features.map(function (f) { return el("li", { text: f }); })),
-      ]));
-    }
+    if (!isEmpty(w.features)) root.appendChild(featuresSection(w.features));
 
     if (!isEmpty(w.images)) {
       root.appendChild(section("画面", w.images.map(shot)));
@@ -265,10 +291,7 @@
       ]));
     }
 
-    // 読み終えたあとに一覧へ戻れるように
-    root.appendChild(el("p", { class: "work-back" }, [
-      el("a", { href: "index.html#works", text: "← 作品一覧へ戻る" }),
-    ]));
+    root.appendChild(backLink());
   }
 
   window.Portfolio = { renderIndex: renderIndex, renderWork: renderWork };

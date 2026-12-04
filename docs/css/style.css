@@ -1220,6 +1220,11 @@ a.flow-node:focus-visible::after {
   color: var(--text-muted);
 }
 
+/* 「運用の原則」と「進め方のコツ」のように並べたときの間 */
+.process-rules + .process-rules {
+  margin-top: 2.25rem;
+}
+
 .process-rules h3 {
   margin: 0 0 0.9rem;
   font-size: 1.0625rem;
