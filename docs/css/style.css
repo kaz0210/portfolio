@@ -9,7 +9,7 @@
   --bg-elevated: #13171d;
   --bg-hover: #181e26;
   --text: #edf1f5;        /* Contrast vs --bg: ~16.8:1 */
-  --text-muted: #9aa5b4;  /* Contrast vs --bg: ~7.5:1  */
+  --text-muted: #b4bdc9;  /* Contrast vs --bg: ~10.2:1（明るい場所のスマホでも読めるよう #9aa5b4 から上げた） */
   --line: #262e38;
   --line-strong: #3c4857;
 
@@ -381,6 +381,29 @@ main > section:last-of-type {
 .row-link:focus-visible .row-title::after {
   opacity: 1;
   transform: translate(3px, -3px);
+}
+
+/* 画面のある作品は、文字の右に小さなサムネイルを置く */
+.row-link.has-thumb {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 176px;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.row-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: left top;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  transition: border-color 0.18s ease;
+}
+
+.row-link:hover .row-thumb,
+.row-link:focus-visible .row-thumb {
+  border-color: var(--accent);
 }
 
 .row-desc {
@@ -1347,6 +1370,11 @@ a.flow-node:focus-visible::after {
 
   .flow-node {
     padding: 0.75rem 0.9rem;
+  }
+
+  .row-link.has-thumb {
+    grid-template-columns: minmax(0, 1fr) 96px;
+    gap: 0.9rem;
   }
 
   .work-row {
