@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none" stroke="#c8ff2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 一覧のサムネイル。描き方は8つ共通：320×200、色は黄緑 #c8ff2e（CSS の accent）と黒 #13171d（CSS の bg-elevated）だけ、
+       主線は3px、補助線は不透明度0.4、面は不透明度0.15。背景の方眼もそろえる。 -->
+  <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke-width="1" stroke-opacity=".08"/></pattern></defs>
+  <rect width="320" height="200" fill="#13171d" stroke="none"/>
+  <rect width="320" height="200" fill="url(#grid)" stroke="none"/>
+  <title>ストップウォッチとチェックリスト</title>
+  <circle cx="106" cy="108" r="48"/>
+  <path d="M98 52h16M106 52v8"/>
+  <path d="M106 66v6M148 108h-6M106 150v-6M64 108h6" stroke-opacity=".4"/>
+  <path d="M106 108l24-22"/>
+  <circle cx="106" cy="108" r="5" fill="#c8ff2e" stroke="none"/>
+  <rect x="182" y="64" width="18" height="18" rx="2"/>
+  <path d="M186 73l4 4 7-8"/>
+  <path d="M212 73h56" stroke-opacity=".4"/>
+  <rect x="182" y="99" width="18" height="18" rx="2"/>
+  <path d="M186 108l4 4 7-8"/>
+  <path d="M212 108h48" stroke-opacity=".4"/>
+  <rect x="182" y="134" width="18" height="18" rx="2" stroke-opacity=".4"/>
+  <path d="M212 143h36" stroke-opacity=".4"/>
+</svg>

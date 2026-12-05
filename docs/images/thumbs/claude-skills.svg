@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none" stroke="#c8ff2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 一覧のサムネイル。描き方は8つ共通：320×200、色は黄緑 #c8ff2e（CSS の accent）と黒 #13171d（CSS の bg-elevated）だけ、
+       主線は3px、補助線は不透明度0.4、面は不透明度0.15。背景の方眼もそろえる。 -->
+  <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke-width="1" stroke-opacity=".08"/></pattern></defs>
+  <rect width="320" height="200" fill="#13171d" stroke="none"/>
+  <rect width="320" height="200" fill="url(#grid)" stroke="none"/>
+  <title>決まった手順を呼び出すターミナル</title>
+  <rect x="52" y="40" width="216" height="120" rx="3"/>
+  <path d="M52 62h216" stroke-opacity=".4"/>
+  <circle cx="66" cy="51" r="3" fill="#c8ff2e" fill-opacity=".4" stroke="none"/>
+  <circle cx="78" cy="51" r="3" fill="#c8ff2e" fill-opacity=".4" stroke="none"/>
+  <circle cx="90" cy="51" r="3" fill="#c8ff2e" fill-opacity=".4" stroke="none"/>
+  <path d="M68 80l10 8-10 8"/>
+  <path d="M90 88h84"/>
+  <path d="M90 108h120M90 124h96" stroke-opacity=".4"/>
+  <path d="M68 136l10 8-10 8"/>
+  <rect x="90" y="138" width="12" height="14" fill="#c8ff2e" stroke="none"/>
+</svg>

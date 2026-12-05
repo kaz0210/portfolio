@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none" stroke="#c8ff2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 一覧のサムネイル。描き方は8つ共通：320×200、色は黄緑 #c8ff2e（CSS の accent）と黒 #13171d（CSS の bg-elevated）だけ、
+       主線は3px、補助線は不透明度0.4、面は不透明度0.15。背景の方眼もそろえる。 -->
+  <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke-width="1" stroke-opacity=".08"/></pattern></defs>
+  <rect width="320" height="200" fill="#13171d" stroke="none"/>
+  <rect width="320" height="200" fill="url(#grid)" stroke="none"/>
+  <title>型にそろえたスライドと、見てほしい場所の枠</title>
+  <rect x="52" y="38" width="216" height="124" rx="3"/>
+  <path d="M68 60h96"/>
+  <path d="M68 86h68M68 102h60M68 118h64" stroke-opacity=".4"/>
+  <path d="M164 146h88" stroke-opacity=".4"/>
+  <rect x="172" y="122" width="14" height="24" stroke-opacity=".4"/>
+  <rect x="194" y="104" width="14" height="42" stroke-opacity=".4"/>
+  <rect x="222" y="90" width="14" height="56" fill="#c8ff2e" fill-opacity=".15"/>
+  <rect x="214" y="80" width="30" height="74" rx="2" stroke-dasharray="5 6"/>
+</svg>

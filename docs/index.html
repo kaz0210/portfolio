@@ -19,7 +19,7 @@
         <a href="#system">全体像</a>
         <a href="#works">作品</a>
         <a href="#improvements" id="nav-improvements">改良</a>
-        <a href="#process">作り方</a>
+        <a href="#process">開発プロセス</a>
         <a href="#about">自己紹介</a>
       </nav>
     </div>
@@ -141,6 +141,15 @@
           <li><strong>前提と履歴を外部に書き出す</strong>：AI は記憶を保持し続けられないため、決定事項や検証結果は台帳に追記します。過去の記録は消さず、訂正も追記で履歴を残します。</li>
           <li><strong>「未確認」を完了にしない</strong>：検証が済んでいない項目は「未確認」と明記し、それらしい出力をそのまま採用しません。</li>
           <li><strong>正本はファイルに置く</strong>：作業の進捗は会話の流れに頼らず、プロジェクトごとに管理している PROGRESS.md を唯一の正本とします。</li>
+        </ul>
+      </div>
+
+      <div class="process-rules">
+        <h3>進め方のコツ</h3>
+        <ul class="bullets">
+          <li><strong>段階ごとに Gemini の関門（Gemini gate）を通す</strong>：<a href="work.html?id=travel-app">グループ旅行アプリ</a>では、段階を1つ終えるたびに、決めたことと変えたところを GEMINI_GATE.md にまとめて Gemini に貼り、作った AI とは別の目でレビューしてもらいます。指摘をどうするか自分で決めてから、次の段階に進みます。</li>
+          <li><strong>作る前に設計書を見直す</strong>：設計書をレビューにかけ、出てきた指摘を重要度ごとに仕分けて、採用するものを決めてから作り始めます。</li>
+          <li><strong>会話が長くなったら引き継ぐ</strong>：会話が膨らみすぎたら、段階の区切りで新しい会話に切り替えます。続きは PROGRESS.md と設計書から始めるので、前の会話を覚えていなくても進められます。</li>
         </ul>
       </div>
     </section>

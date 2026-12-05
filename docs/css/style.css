@@ -9,7 +9,7 @@
   --bg-elevated: #13171d;
   --bg-hover: #181e26;
   --text: #edf1f5;        /* Contrast vs --bg: ~16.8:1 */
-  --text-muted: #9aa5b4;  /* Contrast vs --bg: ~7.5:1  */
+  --text-muted: #b4bdc9;  /* Contrast vs --bg: ~10.2:1（明るい場所のスマホでも読めるよう #9aa5b4 から上げた） */
   --line: #262e38;
   --line-strong: #3c4857;
 
@@ -383,6 +383,28 @@ main > section:last-of-type {
   transform: translate(3px, -3px);
 }
 
+/* サムネイル（作品ごとの図柄）のある作品は、文字の右に小さく置く */
+.row-link.has-thumb {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 176px;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.row-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  transition: border-color 0.18s ease;
+}
+
+.row-link:hover .row-thumb,
+.row-link:focus-visible .row-thumb {
+  border-color: var(--accent);
+}
+
 .row-desc {
   margin: 0;
   font-size: 0.9375rem; /* 15px */
@@ -572,6 +594,93 @@ main > section:last-of-type {
   margin-top: 0.75rem;
   font-size: 0.9375rem; /* 15px */
   color: var(--text-muted);
+}
+
+/* 画面の画像はリンクにして、押すと拡大できる（スマホでは縮んで読めないため） */
+.shot-zoom {
+  position: relative;
+  display: block;
+  cursor: zoom-in;
+}
+
+.shot-zoom-label {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.8125rem; /* 13px */
+  line-height: 1.6;
+  color: var(--accent-ink);
+  background-color: var(--accent);
+  border-radius: var(--radius);
+}
+
+.shot-zoom:hover img,
+.shot-zoom:focus-visible img {
+  border-color: var(--accent);
+}
+
+/* 拡大表示（app.js の dialog） */
+.zoom {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text);
+}
+
+.zoom::backdrop {
+  background-color: rgba(12, 14, 17, 0.92);
+}
+
+.zoom[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.zoom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem var(--gutter);
+  background-color: var(--bg-elevated);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.zoom-hint {
+  margin: 0;
+  font-size: 0.8125rem; /* 13px */
+  color: var(--text-muted);
+}
+
+.zoom-close {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 1rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--accent-ink);
+  background-color: var(--accent);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.zoom-body {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+/* 元の大きさで出し、はみ出した分はスクロールで見る */
+.zoom-img {
+  max-width: none;
+  margin: 0 auto;
 }
 
 /* Timeline (記録) */
@@ -1133,6 +1242,11 @@ a.flow-node:focus-visible::after {
   color: var(--text-muted);
 }
 
+/* 「運用の原則」と「進め方のコツ」のように並べたときの間 */
+.process-rules + .process-rules {
+  margin-top: 2.25rem;
+}
+
 .process-rules h3 {
   margin: 0 0 0.9rem;
   font-size: 1.0625rem;
@@ -1255,6 +1369,11 @@ a.flow-node:focus-visible::after {
 
   .flow-node {
     padding: 0.75rem 0.9rem;
+  }
+
+  .row-link.has-thumb {
+    grid-template-columns: minmax(0, 1fr) 96px;
+    gap: 0.9rem;
   }
 
   .work-row {

@@ -7,8 +7,14 @@
   - このファイルは GitHub で公開されます。見せたくない作品は data/works.private.js に書いてください
     （そちらは .gitignore で除外され、自分の PC で開いたときだけ表示されます）。
   - log は「いつ何をしたか」、decisions は「なぜそうしたか」の記録です。細部を忘れないための欄です。
-  - 日付は "2026-11" や "2026-11-29" の形で書きます。
+  - 日付は "2026-11" や "2026-11-29" の形で書きます。log と decisions は、書いた順に関係なく日付の古い順に表示されます
+    （ここでも古い順に書いておくと読みやすいです）。
+  - evidence（確かめられる記録）の前置きは evidenceIntro で作品ごとに書けます。書かなければ共通の一文が出ます。
+  - comingSoon に一言書くと「準備中」の作品になり、作品ページには決まっていること（時期・状態・技術・できること）と
+    その一言だけが出ます。中身が書けるようになったら comingSoon を消して、ほかの作品と同じ欄を埋めます。
   - issue（困りごと）と solution（解決）を両方書くと、トップの一覧に「困りごと → 解決」で出ます。
+  - thumb はトップの一覧のサムネイル（images/thumbs/ の SVG）です。描き方は SVG の先頭のコメントにそろえてあります。
+    1つずつ差し替えられ、書かなければ一覧は文字だけで並びます。作品ページの画面（images）とは別です。
 
   2026-11-29 第3版：文章を「AI っぽくない、本人の言葉」に寄せて書き直した。
   事実は第2版と同じ（PROGRESS.md・台帳・Claude Code と Gemini の会話の記録から）。
@@ -26,6 +32,7 @@ window.SITE = {
 window.WORKS = [
   {
     id: "academic-hub",
+    thumb: "images/thumbs/academic-hub.svg",
     title: "Academic Hub",
     kind: "original",
     public: true,
@@ -49,6 +56,7 @@ window.WORKS = [
     ],
     tech: ["Python", "HTML / CSS / JavaScript", "IndexedDB", "Playwright", "Git", "Claude Code・Codex"],
     links: [],
+    evidenceIntro: "上に書いたこと（テストの件数、本番の入れ替え）は、次の記録で確かめられます。",
     evidence: [
       { url: "evidence/academic-hub-tests.txt", label: "自動テストの実行記録（597件）", note: "コミットの番号、実行したコマンド、テスト1件ずつの結果、コミット数と日数の数え方" },
       { url: "evidence/academic-hub-deploys.txt", label: "本番の入れ替えの記録（7回）", note: "いつ、どの版からどの版へ替えたか。入れ替えた後に一致したファイルの数" },
@@ -72,13 +80,14 @@ window.WORKS = [
     decisions: [
       { date: "2026-10-21", decision: "Google Drive や Notion との連携は最低限にして、まず毎日使える状態を作る。", reason: "連携を広げるほど、壊れる場所が増えるから。" },
       { date: "2026-10-24", decision: "PDF から問題を作る仕事は Knowledge Hub に移し、Academic Hub は出来上がった問題を受け取るだけにする。", reason: "Academic Hub が重くなりすぎていた。役割を分ければ、間違った問題も入りにくくなる。" },
-      { date: "2026-10-27", decision: "v1.0 は「取り込む・解く・時間・分析」だけ。中心は SPI。", reason: "" },
+      { date: "2026-10-27", decision: "v1.0 は「取り込む・解く・時間・分析」だけ。中心は SPI。", reason: "機能を足しすぎて、何のアプリか分からなくなっていたから。" },
       { date: "2026-11-11", decision: "解く画面は1つにまとめる。", reason: "問題の形ごとに画面を作ると、直す場所が増えるから。" },
       { date: "2026-11-11", decision: "本番の変更やデータに関わることが起きたら、AI には必ず止まって聞いてもらう。公開や push はさせない。", reason: "任せるのは楽だが、取り返しのつかないことだけは自分で決めたい。" },
     ],
   },
   {
     id: "knowledge-hub",
+    thumb: "images/thumbs/knowledge-hub.svg",
     title: "Knowledge Hub",
     kind: "original",
     public: true,
@@ -116,12 +125,13 @@ window.WORKS = [
       { date: "2026-11-15", text: "Academic Hub 側で OK を出した。次の単元を決めた。" },
     ],
     decisions: [
-      { date: "2026-11-11", decision: "Academic Hub とはつなぐけれど、Academic Hub がないと動かない作りにはしない。", reason: "Research Hub など、ほかのアプリにも使うつもりだから。" },
       { date: "2026-10-27", decision: "PDF の照らし合わせは、切り出した画像が完全に同じかどうかだけで判断する。", reason: "使っている道具のバージョンが違っても、結果が同じになることを確かめられたから。" },
+      { date: "2026-11-11", decision: "Academic Hub とはつなぐけれど、Academic Hub がないと動かない作りにはしない。", reason: "Research Hub など、ほかのアプリにも使うつもりだから。" },
     ],
   },
   {
     id: "research-hub",
+    thumb: "images/thumbs/research-hub.svg",
     title: "Research Hub",
     kind: "original",
     public: true,
@@ -132,7 +142,7 @@ window.WORKS = [
     oneLiner: "研究で「この主張はどの論文の何ページが根拠だっけ？」をすぐたどれるようにする、研究用のノートです。",
     tags: ["研究", "根拠の管理", "設計と監査"],
     summary: {
-      problem: "研究テーマを考えるところから論文を書くところまで、1か所で管理したいと思いました。ただ、「それ Notion でよくない？」とも思ったので、Gemini といろいろな角度から話し合いました。そのとき「3回生で研究テーマすら決まってないよ」とツッコんだのを覚えています。それでも作ることにしたのは、AI に研究をさせる道具ではなく、自分と AI がやったことを後からたどれる記録帳が欲しかったからです。",
+      problem: "研究テーマを考えるところから論文を書くところまで、1か所で管理したいと思いました。ただ、「それ Notion でよくない？」とも思ったので、Gemini といろいろな角度から話し合いました。それでも作ることにしたのは、AI に研究をさせる道具ではなく、自分と AI がやったことを後からたどれる記録帳が欲しかったからです。",
       did: "まず Gemini と画面の試作を作り、別の AI に辛口でチェックしてもらってから直しました。そのあと Claude Code で中身を作りました。テーマ・仮説・論文・メモ・実験・データに番号を振ってつなぐので、どの主張がどの根拠から来ているかを、番号でたどれます。元の論文や生のデータには手を付けません。データの形が変わるような大きな変更は、先に計画を見て OK を出し、別の AI にもチェックさせてから入れました。",
       result: "中身は2日間で作り、コミットは23回、テストは372件です。本番に切り替える前に、使い捨てのフォルダで丸ごとリハーサルをして、決めておいた10項目をすべて確かめました。いまは最初の研究テーマの論文とデータ、ゼミで発表したスライドを入れています。",
     },
@@ -145,6 +155,7 @@ window.WORKS = [
     ],
     tech: ["Python", "SQLite", "unittest", "Git / GitHub", "Gemini", "Claude Code"],
     links: [],
+    evidenceIntro: "上に書いたこと（テストの件数、本番に切り替える前のリハーサル）は、次の記録で確かめられます。",
     evidence: [
       { url: "evidence/research-hub-tests.txt", label: "自動テストの実行記録（372件）", note: "コミットの番号、実行したコマンド、テスト1件ずつの結果、コミット数と日数の数え方" },
       { url: "evidence/research-hub-rehearsal.txt", label: "本番に切り替える前のリハーサルの記録（10項目）", note: "使い捨てのフォルダで、起動・登録・バックアップ・消失からの復元まで通した結果" },
@@ -172,6 +183,7 @@ window.WORKS = [
   },
   {
     id: "academic-slide-style",
+    thumb: "images/thumbs/academic-slide-style.svg",
     title: "Academic Slide Style",
     kind: "original",
     public: true,
@@ -217,6 +229,7 @@ window.WORKS = [
   },
   {
     id: "claude-skills",
+    thumb: "images/thumbs/claude-skills.svg",
     title: "Claude Code 用の自作スキル",
     kind: "original",
     public: true,
@@ -229,7 +242,7 @@ window.WORKS = [
     summary: {
       problem: "Academic Hub や Research Hub を、いくつもの AI の会話で同時に進めていると、「あれ、どこまでやったっけ？」がよく起きました。AI も会話が変わると前のことを覚えていません。",
       did: "進み具合を会話ではなくファイルに書いておく「進捗管理」、次にやることを1つだけ理由つきで出してくれる「次の一手」、記録と実物を突き合わせていまの状態を報告する「現状把握」、本番のファイルが勝手に変わっていないかを確かめる「本番照合」などを作りました。大学からの通知メールを読んで、小テストやレポートの締切をカレンダーに入れる案を朝にまとめてくれる仕組みも作りました。",
-      result: "11月の2週間で、自分用のスキルを9つ作りました。どのプロジェクトでも、作業の始めと終わりに同じやり方で「いまどこ？」を確かめられるようになりました。本番照合は、Academic Hub の本番に関わる作業の前と後に必ず使う決まりにしています。",
+      result: "11月の2週間で、自分用のスキルを7つ作りました。どのプロジェクトでも、作業の始めと終わりに同じやり方で「いまどこ？」を確かめられるようになりました。本番照合は、Academic Hub の本番に関わる作業の前と後に必ず使う決まりにしています。",
     },
     features: [
       "進捗管理：進み具合を PROGRESS.md に書き、作業の始めと終わりに読んで続きから始める。長くなったら古い分を別のファイルに移す",
@@ -240,6 +253,7 @@ window.WORKS = [
       "セッション整理：たまった AI との会話を、作業を失わずにプロジェクトごとに片付ける",
       "朝のまとめ：大学の通知メールから締切を拾ってカレンダーに入れる案と、カードやサブスクの支払日の一覧を、スマホで見る1ページにまとめる（読むだけで、お金は動かさない）",
     ],
+    evidenceIntro: "スキルの中身は、実際に使っているファイルの写しで確かめられます。",
     evidence: [
       { url: "evidence/skill-sample-next-step.txt", label: "スキルの実物の例：「次の一手」", note: "実際に使っている SKILL.md をそのまま写したもの（35行）" },
     ],
@@ -253,12 +267,13 @@ window.WORKS = [
       { date: "2026-11-14", text: "PROGRESS.md のやり方をスキルにした。サイドバーを片付けるスキルも作った。" },
     ],
     decisions: [
-      { date: "2026-11-14", decision: "進み具合は、会話の記憶ではなく PROGRESS.md に書いてあることを正とする。", reason: "会話が変わっても、同じところから続けられるようにしたい。" },
       { date: "2026-11-12", decision: "カレンダーに書き込む前に、まず案を見せてもらって自分で OK を出す。", reason: "メールの読み違いで、知らない予定が増えるのは困る。" },
+      { date: "2026-11-14", decision: "進み具合は、会話の記憶ではなく PROGRESS.md に書いてあることを正とする。", reason: "会話が変わっても、同じところから続けられるようにしたい。" },
     ],
   },
   {
     id: "unity-desk-character",
+    thumb: "images/thumbs/unity-desk-character.svg",
     title: "立体ディスプレイで動くデスクトップキャラクター",
     kind: "original",
     public: true,
@@ -286,8 +301,8 @@ window.WORKS = [
     log: [
       { date: "2026-11-02", text: "Unity を入れて、初めてモデルを取り込んで動かした。翼が地面に埋まる、袖が服を突き抜ける、を直した。" },
       { date: "2026-11-03", text: "無料のアニメーション素材を入れて、動きをランダムに切り替えるようにした。キャラの入れ替え方や、しゃべらせ方、秘書にする案を質問して整理した。" },
-      { date: "2026-11-04", text: "動画から取り出したダンスを試した。向きがずれる、足が滑る、「水の中で踊っているみたい」を直していった。" },
       { date: "2026-11-03", text: "取り込みと揺れの設定を自動にする道具を作った。途中で Unity が止まる不具合があり、画像の取り出し方を変えて直した。性格から動きを組み立てる道具も作った。" },
+      { date: "2026-11-04", text: "動画から取り出したダンスを試した。向きがずれる、足が滑る、「水の中で踊っているみたい」を直していった。" },
       { date: "2026-11-26", text: "着せ替えの手順書を追加した。" },
       { date: "2026-11-30", text: "入れたキャラが45体になった。足の動きなど、細かい動きの調整を続けている。" },
     ],
@@ -295,5 +310,34 @@ window.WORKS = [
       { date: "2026-11-04", decision: "画面から大きく飛び出させず、「ガラスのすぐ内側まで来て覗き込む」くらいにする。", reason: "飛び出しすぎると目が疲れるし、顔が画面の端で切れると立体感が崩れる。" },
     ],
     // 注意：使っている 3D モデルとキャラクターは他の人の作品。画面の画像や動画は、各モデルの利用規約を確かめるまで載せない。
+  },
+  {
+    id: "travel-app",
+    thumb: "images/thumbs/travel-app.svg",
+    title: "グループ旅行アプリ",
+    kind: "original",
+    public: true,
+    period: "2026-12 –",
+    status: "作っている途中",
+    oneLiner: "グループ旅行のための Web アプリ（PWA）です。LINE で共有して使う形にしています。",
+    tags: ["Web アプリ", "グループ旅行", "設計レビュー"],
+    tech: ["PWA", "Supabase", "Vercel", "Claude Code", "Gemini"],
+    comingSoon: "いま作っている途中です。設計を固めて、公開の準備を進めています。できたところから、このページに書き足していきます。",
+    links: [],
+    images: [],
+  },
+  {
+    id: "moving-app",
+    thumb: "images/thumbs/moving-app.svg",
+    title: "引越しアプリ（予定）",
+    kind: "original",
+    public: true,
+    period: "",
+    status: "これから作る予定",
+    oneLiner: "引越し先で、ものを置くスペースを考えるためのアプリにする予定です。グループ旅行アプリの次に作ります。",
+    tags: ["予定"],
+    comingSoon: "まだ作り始めていません。グループ旅行アプリを作り終えたら取りかかる予定です。",
+    links: [],
+    images: [],
   },
 ];

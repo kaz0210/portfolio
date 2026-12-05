@@ -4,6 +4,8 @@
   "use strict";
 
   var EMPTY = "未記入";
+  // 「確かめられる記録」の前置き。作品ごとに evidenceIntro を書けば、そちらを出す
+  var EVIDENCE_INTRO = "上に書いたことは、次の記録で確かめられます。";
   var SITE = window.SITE || {};
   // 非公開の作品（data/works.private.js）は、ファイルがあるときだけ足す
   var WORKS = (window.WORKS || []).concat(window.PRIVATE_WORKS || []);
@@ -37,6 +39,18 @@
     return /^(https?:|mailto:|\.{0,2}\/|[\w-]+\.html|images\/|evidence\/)/i.test(url) ? url : "#";
   }
 
+  // log・decisions を日付の古い順に並べる（"2026-11" と "2026-11-29" が混ざっても文字の順で比べられる）。
+  // 同じ日付どうしは、書いた順のまま
+  function byDate(items) {
+    return items
+      .map(function (item, i) { return { item: item, i: i }; })
+      .sort(function (a, b) {
+        var da = a.item.date || "", db = b.item.date || "";
+        return da < db ? -1 : da > db ? 1 : a.i - b.i;
+      })
+      .map(function (x) { return x.item; });
+  }
+
   function fillSite() {
     document.querySelectorAll("[data-site]").forEach(function (n) {
       var v = SITE[n.getAttribute("data-site")];
@@ -47,8 +61,10 @@
   /* ---------- 一覧 ---------- */
 
   function workRow(w) {
+    // 準備中の作品は、時期が空でも「未記入」を出さない
+    var period = w.period || (w.comingSoon ? "" : "時期 未記入");
     var meta = el("p", { class: "row-meta" }, [
-      el("span", { text: w.period || "時期 未記入" }),
+      period ? el("span", { text: period }) : null,
       w.status ? el("span", { class: "status", text: w.status }) : null,
     ]);
     var tags = el("ul", { class: "tags", "aria-label": "使った技術・分野" },
@@ -61,9 +77,13 @@
           el("span", { class: "solution", text: w.solution }),
         ])
       : textOrEmpty("p", w.oneLiner, "row-desc");
-    var link = el("a", { class: "row-link", href: "work.html?id=" + encodeURIComponent(w.id) }, [
-      el("h3", { class: "row-title", text: w.title }),
-      desc,
+    // サムネイルは作品ごとの図柄（works.js の thumb）。ない作品は文字だけで並ぶ
+    var thumb = w.thumb
+      ? el("img", { class: "row-thumb", src: safeUrl(w.thumb), alt: "", loading: "lazy" })
+      : null;
+    var link = el("a", { class: thumb ? "row-link has-thumb" : "row-link", href: "work.html?id=" + encodeURIComponent(w.id) }, [
+      el("div", { class: "row-text" }, [el("h3", { class: "row-title", text: w.title }), desc]),
+      thumb,
     ]);
     return el("li", { class: "work-row" }, [meta, link, w.tags && w.tags.length ? tags : null]);
   }
@@ -100,10 +120,85 @@
     });
   }
 
+  /* ---------- 画面の拡大表示 ----------
+     画像はリンクで包んであるので、JavaScript がなくても画像そのものが開く。
+     dialog が使えるブラウザでは、ページを離れずに元の大きさで見せる。 */
+
+  var zoomDialog = null;
+
+  function getZoomDialog() {
+    if (zoomDialog) return zoomDialog;
+    var img = el("img", { class: "zoom-img", alt: "" });
+    var close = el("button", { type: "button", class: "zoom-close", text: "閉じる" });
+    zoomDialog = el("dialog", { class: "zoom", "aria-label": "拡大した画面" }, [
+      el("div", { class: "zoom-bar" }, [
+        el("p", { class: "zoom-hint", text: "元の大きさで表示しています。はみ出した分はスクロールで見られます" }),
+        close,
+      ]),
+      el("div", { class: "zoom-body" }, [img]),
+    ]);
+    close.addEventListener("click", function () { zoomDialog.close(); });
+    // 画像の外側（暗いところ）を押しても閉じる
+    zoomDialog.addEventListener("click", function (e) {
+      if (e.target === zoomDialog) zoomDialog.close();
+    });
+    document.body.appendChild(zoomDialog);
+    return zoomDialog;
+  }
+
+  function openZoom(e) {
+    if (typeof HTMLDialogElement !== "function") return; // 古いブラウザは画像そのものを開く
+    e.preventDefault();
+    var src = e.currentTarget.querySelector("img");
+    var dialog = getZoomDialog();
+    var img = dialog.querySelector(".zoom-img");
+    img.src = src.src;
+    img.alt = src.alt;
+    dialog.showModal();
+    dialog.querySelector(".zoom-body").scrollTo(0, 0);
+  }
+
+  function shot(img, i) {
+    var src = safeUrl(img.src);
+    var link = el("a", { class: "shot-zoom", href: src }, [
+      el("img", { src: src, alt: img.alt || "", loading: i === 0 ? "eager" : "lazy" }),
+      el("span", { class: "shot-zoom-label", text: "タップで拡大" }),
+    ]);
+    link.addEventListener("click", openZoom);
+    return el("figure", { class: "shot" }, [
+      link,
+      img.caption ? el("figcaption", { text: img.caption }) : null,
+    ]);
+  }
+
   /* ---------- 作品ページ ---------- */
 
   function section(title, body) {
     return el("section", { class: "work-section" }, [el("h2", { class: "section-title", text: title })].concat(body));
+  }
+
+  // 時期・状態・技術。準備中の作品では、空の欄は出さない
+  function facts(w) {
+    var rows = [["時期", w.period], ["状態", w.status], ["技術", (w.tech || []).join("、")]];
+    var out = [];
+    rows.forEach(function (r) {
+      if (w.comingSoon && isEmpty(r[1])) return;
+      out.push(el("dt", { text: r[0] }), textOrEmpty("dd", r[1]));
+    });
+    return out;
+  }
+
+  function featuresSection(features) {
+    return section("できること", [
+      el("ul", { class: "bullets features" }, features.map(function (f) { return el("li", { text: f }); })),
+    ]);
+  }
+
+  // 読み終えたあとに一覧へ戻れるように
+  function backLink() {
+    return el("p", { class: "work-back" }, [
+      el("a", { href: "index.html#works", text: "← 作品一覧へ戻る" }),
+    ]);
   }
 
   function renderWork() {
@@ -124,12 +219,16 @@
       el("p", { class: "eyebrow", text: w.kind === "improvement" ? "改良・貢献" : "作品" }),
       el("h1", { text: w.title }),
       textOrEmpty("p", w.oneLiner, "lead"),
-      el("dl", { class: "facts" }, [
-        el("dt", { text: "時期" }), textOrEmpty("dd", w.period),
-        el("dt", { text: "状態" }), textOrEmpty("dd", w.status),
-        el("dt", { text: "技術" }), textOrEmpty("dd", (w.tech || []).join("、")),
-      ]),
+      el("dl", { class: "facts" }, facts(w)),
     ]));
+
+    // 準備中の作品は、決まっていることだけを出して終える（空の欄に「未記入」を並べない）
+    if (w.comingSoon) {
+      root.appendChild(section("このページについて", [el("p", { class: "prose", text: w.comingSoon })]));
+      if (!isEmpty(w.features)) root.appendChild(featuresSection(w.features));
+      root.appendChild(backLink());
+      return;
+    }
 
     if (w.kind === "improvement") {
       var cr = w.credits || {};
@@ -152,24 +251,15 @@
       ]),
     ]));
 
-    if (!isEmpty(w.features)) {
-      root.appendChild(section("できること", [
-        el("ul", { class: "bullets features" }, w.features.map(function (f) { return el("li", { text: f }); })),
-      ]));
-    }
+    if (!isEmpty(w.features)) root.appendChild(featuresSection(w.features));
 
     if (!isEmpty(w.images)) {
-      root.appendChild(section("画面", w.images.map(function (img, i) {
-        return el("figure", { class: "shot" }, [
-          el("img", { src: safeUrl(img.src), alt: img.alt || "", loading: i === 0 ? "eager" : "lazy" }),
-          img.caption ? el("figcaption", { text: img.caption }) : null,
-        ]);
-      })));
+      root.appendChild(section("画面", w.images.map(shot)));
     }
 
     if (!isEmpty(w.evidence)) {
       root.appendChild(section("確かめられる記録", [
-        el("p", { class: "note", text: "上に書いたこと（テストの件数、本番の入れ替え、実際の中身など）は、次の記録で確かめられます。" }),
+        el("p", { class: "note", text: w.evidenceIntro || EVIDENCE_INTRO }),
         el("ul", { class: "bullets" }, w.evidence.map(function (e) {
           return el("li", {}, [
             el("a", { href: safeUrl(e.url), text: e.label }),
@@ -182,14 +272,14 @@
     root.appendChild(section("記録", [
       el("p", { class: "note", text: "いつ何をしたか。細部を忘れないための欄です。" }),
       isEmpty(w.log) ? el("p", { class: "empty", text: EMPTY })
-        : el("ol", { class: "timeline" }, w.log.map(function (e) {
+        : el("ol", { class: "timeline" }, byDate(w.log).map(function (e) {
             return el("li", {}, [el("time", { text: e.date || "" }), el("p", { text: e.text || "" })]);
           })),
     ]));
 
     root.appendChild(section("判断とその理由", [
       isEmpty(w.decisions) ? el("p", { class: "empty", text: EMPTY })
-        : el("ol", { class: "decisions" }, w.decisions.map(function (d) {
+        : el("ol", { class: "decisions" }, byDate(w.decisions).map(function (d) {
             return el("li", {}, [
               el("p", { class: "decision" }, [d.date ? el("time", { text: d.date }) : null, d.decision || ""]),
               textOrEmpty("p", d.reason ? "理由：" + d.reason : "", "reason"),
@@ -205,10 +295,7 @@
       ]));
     }
 
-    // 読み終えたあとに一覧へ戻れるように
-    root.appendChild(el("p", { class: "work-back" }, [
-      el("a", { href: "index.html#works", text: "← 作品一覧へ戻る" }),
-    ]));
+    root.appendChild(backLink());
   }
 
   window.Portfolio = { renderIndex: renderIndex, renderWork: renderWork };
