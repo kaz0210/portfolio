@@ -1,6 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none" stroke="#c8ff2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 320 200" fill="none" stroke="#c8ff2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
   <!-- 一覧のサムネイル。描き方は8つ共通：320×200、色は黄緑 #c8ff2e（CSS の accent）と黒 #13171d（CSS の bg-elevated）だけ、
-       主線は3px、補助線は不透明度0.4、面は不透明度0.15。背景の方眼もそろえる。 -->
+       主線は3px、補助線は不透明度0.4、面は不透明度0.15。背景の方眼もそろえる。
+       動き：7秒ごとに、1行目のコマンドが打ち込まれ、結果の行が出て、最後の行でカーソルが点滅する。 -->
+  <style>
+    .type { transform-box: fill-box; transform-origin: left center; animation: type 7s steps(7, end) infinite; }
+    .out { opacity: 0; animation: out 7s ease-out infinite; }
+    .cur { animation: blink 1s steps(1, end) infinite; }
+    @keyframes type { 0% { transform: scaleX(0); } 22%, 92% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+    @keyframes out { 0%, 26% { opacity: 0; } 32%, 92% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .type, .out, .cur { animation: none; } .out { opacity: 1; } }
+    #still:target .type, #still:target .out, #still:target .cur { animation: none; } #still:target .out { opacity: 1; }
+  </style>
   <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke-width="1" stroke-opacity=".08"/></pattern></defs>
   <rect width="320" height="200" fill="#13171d" stroke="none"/>
   <rect width="320" height="200" fill="url(#grid)" stroke="none"/>
@@ -11,8 +22,8 @@
   <circle cx="78" cy="51" r="3" fill="#c8ff2e" fill-opacity=".4" stroke="none"/>
   <circle cx="90" cy="51" r="3" fill="#c8ff2e" fill-opacity=".4" stroke="none"/>
   <path d="M68 80l10 8-10 8"/>
-  <path d="M90 88h84"/>
-  <path d="M90 108h120M90 124h96" stroke-opacity=".4"/>
+  <path class="type" d="M90 88h84"/>
+  <path class="out" d="M90 108h120M90 124h96" stroke-opacity=".4"/>
   <path d="M68 136l10 8-10 8"/>
-  <rect x="90" y="138" width="12" height="14" fill="#c8ff2e" stroke="none"/>
+  <rect class="cur" x="90" y="138" width="12" height="14" fill="#c8ff2e" stroke="none"/>
 </svg>

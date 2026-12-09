@@ -1,6 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none" stroke="#c8ff2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 320 200" fill="none" stroke="#c8ff2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
   <!-- 一覧のサムネイル。描き方は8つ共通：320×200、色は黄緑 #c8ff2e（CSS の accent）と黒 #13171d（CSS の bg-elevated）だけ、
-       主線は3px、補助線は不透明度0.4、面は不透明度0.15。背景の方眼もそろえる。 -->
+       主線は3px、補助線は不透明度0.4、面は不透明度0.15。背景の方眼もそろえる。
+       動き：7秒ごとに、主張（左の箱）から真ん中の番号を通って、根拠（右の四角）まで線がたどられる。 -->
+  <style>
+    .trace { stroke-dasharray: 1; stroke-dashoffset: 1; animation: trace 7s ease-in-out infinite; }
+    .trace.t2 { animation-name: trace2; }
+    .hit { transform-box: fill-box; transform-origin: center; animation: hit 7s ease-out infinite; }
+    @keyframes trace { 0%, 5% { stroke-dashoffset: 1; } 20%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+    @keyframes trace2 { 0%, 20% { stroke-dashoffset: 1; } 32%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+    @keyframes hit { 0%, 32% { transform: scale(1); } 38% { transform: scale(1.25); } 44%, 100% { transform: scale(1); } }
+    @media (prefers-reduced-motion: reduce) { .trace, .hit { animation: none; } .trace { stroke-dashoffset: 0; } }
+    #still:target .trace, #still:target .hit { animation: none; } #still:target .trace { stroke-dashoffset: 0; }
+  </style>
   <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke-width="1" stroke-opacity=".08"/></pattern></defs>
   <rect width="320" height="200" fill="#13171d" stroke="none"/>
   <rect width="320" height="200" fill="url(#grid)" stroke="none"/>
@@ -8,13 +19,13 @@
   <rect x="48" y="80" width="48" height="40" rx="3" fill="#c8ff2e" fill-opacity=".15"/>
   <path d="M58 94h28M58 106h20" stroke-opacity=".4"/>
   <path d="M96 100c34 0 40-44 72-44M96 100c34 0 40 44 72 44" stroke-opacity=".4"/>
-  <path d="M96 100h72"/>
+  <path class="trace" pathLength="1" d="M96 100h72"/>
   <circle cx="180" cy="56" r="12" stroke-opacity=".4"/>
   <circle cx="180" cy="100" r="12" fill="#c8ff2e" fill-opacity=".15"/>
   <circle cx="180" cy="144" r="12" stroke-opacity=".4"/>
   <path d="M192 56h48M192 144h48" stroke-opacity=".4"/>
-  <path d="M192 100h48"/>
+  <path class="trace t2" pathLength="1" d="M192 100h48"/>
   <rect x="240" y="44" width="24" height="24" rx="2" stroke-opacity=".4"/>
-  <rect x="240" y="88" width="24" height="24" rx="2"/>
+  <rect class="hit" x="240" y="88" width="24" height="24" rx="2"/>
   <rect x="240" y="132" width="24" height="24" rx="2" stroke-opacity=".4"/>
 </svg>

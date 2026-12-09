@@ -1,18 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none" stroke="#c8ff2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 320 200" fill="none" stroke="#c8ff2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
   <!-- 一覧のサムネイル。描き方は8つ共通：320×200、色は黄緑 #c8ff2e（CSS の accent）と黒 #13171d（CSS の bg-elevated）だけ、
-       主線は3px、補助線は不透明度0.4、面は不透明度0.15。背景の方眼もそろえる。 -->
+       主線は3px、補助線は不透明度0.4、面は不透明度0.15。背景の方眼もそろえる。
+       動き：7秒ごとに、左の原本から右のメモへ照らし合わせの帯がのび、合ったら矢印が進んで OK が付く。 -->
+  <style>
+    .scan { transform-box: fill-box; transform-origin: left center; animation: scan 7s ease-in-out infinite; }
+    .go { animation: go 7s ease-out infinite; }
+    .ok { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ok 7s ease-out infinite; }
+    .okc { transform-box: fill-box; transform-origin: center; animation: pop 7s ease-out infinite; }
+    @keyframes scan { 0% { transform: scaleX(0); } 25%, 90% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+    @keyframes go { 0%, 25% { transform: translateX(-10px); opacity: 0; } 35%, 90% { transform: translateX(0); opacity: 1; } 100% { opacity: 0; } }
+    @keyframes ok { 0%, 35% { stroke-dashoffset: 1; } 45%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+    @keyframes pop { 0%, 35% { transform: scale(.7); } 42% { transform: scale(1.1); } 48%, 100% { transform: scale(1); } }
+    @media (prefers-reduced-motion: reduce) { .scan, .go, .ok, .okc { animation: none; } .ok { stroke-dashoffset: 0; } }
+    #still:target .scan, #still:target .go, #still:target .ok, #still:target .okc { animation: none; } #still:target .ok { stroke-dashoffset: 0; }
+  </style>
   <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke-width="1" stroke-opacity=".08"/></pattern></defs>
   <rect width="320" height="200" fill="#13171d" stroke="none"/>
   <rect width="320" height="200" fill="url(#grid)" stroke="none"/>
   <title>原本とメモを照らし合わせ、OK を出したものだけを渡す</title>
-  <rect x="50" y="82" width="152" height="12" fill="#c8ff2e" fill-opacity=".15" stroke="none"/>
+  <rect class="scan" x="50" y="82" width="152" height="12" fill="#c8ff2e" fill-opacity=".15" stroke="none"/>
   <rect x="44" y="52" width="72" height="96" rx="3"/>
   <path d="M56 72h48M56 104h44M56 120h40" stroke-opacity=".4"/>
   <path d="M56 88h48"/>
   <rect x="136" y="52" width="72" height="96" rx="3"/>
   <path d="M148 72h44M148 104h48M148 120h36" stroke-opacity=".4"/>
   <path d="M148 88h48"/>
-  <path d="M218 100h28M240 94l6 6-6 6"/>
-  <circle cx="268" cy="100" r="14" fill="#c8ff2e" fill-opacity=".15"/>
-  <path d="M261 100l5 5 9-10"/>
+  <path class="go" d="M218 100h28M240 94l6 6-6 6"/>
+  <circle class="okc" cx="268" cy="100" r="14" fill="#c8ff2e" fill-opacity=".15"/>
+  <path class="ok" pathLength="1" d="M261 100l5 5 9-10"/>
 </svg>

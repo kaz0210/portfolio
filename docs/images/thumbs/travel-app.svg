@@ -1,15 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none" stroke="#c8ff2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 320 200" fill="none" stroke="#c8ff2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
   <!-- 一覧のサムネイル。描き方は8つ共通：320×200、色は黄緑 #c8ff2e（CSS の accent）と黒 #13171d（CSS の bg-elevated）だけ、
-       主線は3px、補助線は不透明度0.4、面は不透明度0.15。背景の方眼もそろえる。 -->
+       主線は3px、補助線は不透明度0.4、面は不透明度0.15。背景の方眼もそろえる。
+       動き：点線の道が目的地へ向かって流れ、目的地のピンが小さく弾む。 -->
+  <style>
+    .road { animation: road 2s linear infinite; }
+    .pin { animation: pin 3.5s ease-in-out infinite; }
+    @keyframes road { to { stroke-dashoffset: -20; } }
+    @keyframes pin { 0%, 60%, 100% { transform: translateY(0); } 70% { transform: translateY(-6px); } 80% { transform: translateY(0); } 86% { transform: translateY(-2px); } }
+    @media (prefers-reduced-motion: reduce) { .road, .pin { animation: none; } }
+    #still:target .road, #still:target .pin { animation: none; }
+  </style>
   <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke-width="1" stroke-opacity=".08"/></pattern></defs>
   <rect width="320" height="200" fill="#13171d" stroke="none"/>
   <rect width="320" height="200" fill="url(#grid)" stroke="none"/>
   <title>みんなで行く旅の道のり</title>
-  <path d="M60 150c40 0 44-46 90-46s68-24 94-24" stroke-dasharray="1 9"/>
+  <path class="road" d="M60 150c40 0 44-46 90-46s68-24 94-24" stroke-dasharray="1 9"/>
   <circle cx="60" cy="150" r="6" fill="#c8ff2e" fill-opacity=".4" stroke="none"/>
   <circle cx="150" cy="104" r="5" fill="#c8ff2e" stroke="none"/>
-  <path d="M244 80c-2-4-14-16-14-26a14 14 0 0 1 28 0c0 10-12 22-14 26z" fill="#c8ff2e" fill-opacity=".15"/>
-  <circle cx="244" cy="54" r="4" fill="#c8ff2e" stroke="none"/>
+  <g class="pin">
+    <path d="M244 80c-2-4-14-16-14-26a14 14 0 0 1 28 0c0 10-12 22-14 26z" fill="#c8ff2e" fill-opacity=".15"/>
+    <circle cx="244" cy="54" r="4" fill="#c8ff2e" stroke="none"/>
+  </g>
   <circle cx="196" cy="136" r="7" stroke-opacity=".4"/>
   <path d="M184 162a12 12 0 0 1 24 0" stroke-opacity=".4"/>
   <circle cx="222" cy="132" r="8"/>

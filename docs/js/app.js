@@ -65,7 +65,6 @@
     var period = w.period || (w.comingSoon ? "" : "時期 未記入");
     var meta = el("p", { class: "row-meta" }, [
       period ? el("span", { text: period }) : null,
-      w.status ? el("span", { class: "status", text: w.status }) : null,
     ]);
     var tags = el("ul", { class: "tags", "aria-label": "使った技術・分野" },
       (w.tags || []).map(function (t) { return el("li", { text: t }); }));
@@ -78,8 +77,10 @@
         ])
       : textOrEmpty("p", w.oneLiner, "row-desc");
     // サムネイルは作品ごとの図柄（works.js の thumb）。ない作品は文字だけで並ぶ
+    // 図柄は SVG の中で動く。動きを減らす設定の人には #still を付けて、止まった絵で出す
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var thumb = w.thumb
-      ? el("img", { class: "row-thumb", src: safeUrl(w.thumb), alt: "", loading: "lazy" })
+      ? el("img", { class: "row-thumb", src: safeUrl(w.thumb) + (still ? "#still" : ""), alt: "", loading: "lazy" })
       : null;
     var link = el("a", { class: thumb ? "row-link has-thumb" : "row-link", href: "work.html?id=" + encodeURIComponent(w.id) }, [
       el("div", { class: "row-text" }, [el("h3", { class: "row-title", text: w.title }), desc]),
